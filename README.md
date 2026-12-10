@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# Sebastián Bastidas — Full Stack Developer & AI Agents
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal website and portfolio of **Sebastián Bastidas Ricardo**, a Software Analysis and Development student at SENA in Cali, Colombia. Available for an internship (SENA apprenticeship contract) starting January 2027.
 
-Currently, two official plugins are available:
+![Home page of the website](public/og-image.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's inside
 
-## React Compiler
+- **Projects:** SATA (IoT + AI to predict botrytis in flower crops), Juventudes Cali (agents that automate half of a youth program's work) and Forja (AI sales agents for WhatsApp, Instagram and Facebook).
+- **AI agent chat:** a chat to ask about my profile, being integrated with Forja, my AI agent framework.
+- **Timeline, credentials and tech stack** sections.
+- **Desktop:** 3D section transitions on scroll and interactive typography.
+- **Mobile-first layout**, lazy-loaded heavy components and support for reduced motion.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+React 19 · TypeScript · Vite · Tailwind CSS v4 · shadcn/ui · React Bits · Motion
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Run locally
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # development server
+npm run build    # production build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Contact
+
+- LinkedIn: [sebastianbastidas-software](https://www.linkedin.com/in/sebastianbastidas-software/)
+- GitHub: [sebastianbastidasricardo](https://github.com/sebastianbastidasricardo)
+- Email: sebastianbastidasricardo@gmail.com
+
+## License and personal content
+
+© 2026 Sebastián Bastidas Ricardo. All rights reserved.
+
+The source code is public for reference and review only. **My photos, name, personal information and written content may not be copied, reused, modified or distributed** in any form, including for AI training or to create other websites, without my written permission.
