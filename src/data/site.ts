@@ -13,6 +13,8 @@ export const site = {
   cv: '/cv/sebastian-bastidas-cv.pdf',
   /** PENDIENTE: usuario/evento de Cal.com, p. ej. "sebastianbastidas/entrevista". */
   calLink: '',
+  /** Certificado de inglés C1. */
+  englishCert: 'https://cert.efset.org/en/JbVz9b',
   photo: '/images/sebastian-hero.png',
   availability: 'Ene 2027',
 } as const
@@ -56,8 +58,6 @@ export interface Project {
   result: string
   tech: string[]
   links: { label: string; href: string }[]
-  /** Se muestra cuando el proyecto no tiene enlaces públicos. */
-  privateNote?: string
 }
 
 export const projects: Project[] = [
@@ -95,8 +95,10 @@ export const projects: Project[] = [
     ],
     result: 'Se probó con 100 jóvenes y se aprobó para llegar a 2.000. Los agentes automatizaron el 50% de la investigación.',
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Cloudflare Workers'],
-    links: [],
-    privateNote: 'Sin enlace público: maneja datos privados de jóvenes.',
+    links: [
+      { label: 'Ver app', href: 'https://miravecaliesdetodos.pages.dev' },
+      { label: 'GitHub', href: 'https://github.com/sebastianbastidasricardo/juventudesmiracali' },
+    ],
   },
   {
     id: 'forja',

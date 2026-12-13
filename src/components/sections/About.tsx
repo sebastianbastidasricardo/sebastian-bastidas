@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight, Hammer, Handshake, Sprout, UsersRound, type LucideIcon } from 'lucide-react'
 import { motion, useInView, useReducedMotion, type Variants } from 'motion/react'
 import { useRef, type CSSProperties } from 'react'
+import { site } from '@/data/site'
 
 import { Reveal } from '@/components/motion/Reveal'
 import CursorGrid from '@/components/reactbits/CursorGrid'
@@ -269,7 +270,19 @@ export function About() {
                 key={w}
                 className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[13px] text-white/75 md:px-4 md:py-2 md:text-[14px]"
               >
-                {w}
+                {w === 'Inglés C1' ? (
+                  <a
+                    href={site.englishCert}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Inglés C1: ver certificado EF SET"
+                    className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                  >
+                    {w} <ArrowUpRight className="size-3.5" strokeWidth={1.75} />
+                  </a>
+                ) : (
+                  w
+                )}
               </li>
             ))}
           </ul>

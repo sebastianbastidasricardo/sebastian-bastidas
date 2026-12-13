@@ -1,4 +1,4 @@
-import { ArrowUpRight, Lock, X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import type { Project } from '@/data/site'
@@ -87,11 +87,6 @@ export function ProjectDialog({
                   {l.label} <ArrowUpRight className="size-4" strokeWidth={2} />
                 </a>
               ))}
-              {p.privateNote && (
-                <p className="inline-flex items-center gap-2 text-[14px] text-white/55">
-                  <Lock className="size-4 shrink-0" strokeWidth={1.75} /> {p.privateNote}
-                </p>
-              )}
             </div>
           </div>
         </div>
