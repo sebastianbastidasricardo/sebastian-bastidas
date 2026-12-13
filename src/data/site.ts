@@ -76,7 +76,7 @@ export const projects: Project[] = [
     result: 'Una demo funcional que nació de un estudio de mercado del sector.',
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Gemini', 'LoRaWAN'],
     links: [
-      { label: 'Ver demo', href: 'https://sata-app-nine.vercel.app' },
+      { label: 'Conocer SATA', href: 'https://sata-landing.vercel.app' },
       { label: 'GitHub', href: 'https://github.com/sebastianbastidasricardo/sata-aapp-ai' },
     ],
   },
