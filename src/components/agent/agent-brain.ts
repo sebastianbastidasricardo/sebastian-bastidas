@@ -48,7 +48,7 @@ const rules: { test: RegExp; reply: () => AgentReply }[] = [
     reply: () => ({
       steps: ['Leo su perfil', 'Resumo cómo aprende y cómo trabaja'],
       tools: [{ name: 'leer_archivo', argument: 'sobre-mi.md', icon: 'file', ms: 800 }],
-      text: 'Aprende con problemas reales: para SATA se retó a entender desde cero IoT y LoRaWAN, hizo un estudio de mercado y construyó la solución. Cuando algo no funciona, se detiene y descansa; con la cabeza tranquila encuentra la salida. Fuera del código entrena pesas, sale a trotar y apoya como voluntario en eventos y fundaciones para jóvenes. Busca un equipo con más experiencia: cree que en la era de la IA lo que más diferencia a un profesional es cómo trabaja con los demás.',
+      text: 'Aprende con problemas reales: para SATA se retó a entender desde cero IoT y LoRaWAN, hizo un estudio de mercado y construyó una demo funcional. Cuando algo no funciona, se detiene y descansa; con la cabeza tranquila encuentra la salida. Fuera del código entrena pesas, sale a trotar y apoya como voluntario en eventos y fundaciones para jóvenes. Busca un equipo con más experiencia: cree que en la era de la IA lo que más diferencia a un profesional es cómo trabaja con los demás.',
     }),
   },
   {
@@ -83,7 +83,7 @@ const rules: { test: RegExp; reply: () => AgentReply }[] = [
         { name: 'buscar_proyectos', argument: 'tag = agentes', icon: 'search', ms: 900 },
         { name: 'leer_archivo', argument: 'integraciones.md', icon: 'file', ms: 700 },
       ],
-      text: 'Construye agentes de IA que resuelven problemas reales: agentes que analizan datos públicos (DANE, ICETEX) cada semana para un programa juvenil en Cali, agentes predictivos contra la botrytis en floricultura y agentes de venta para WhatsApp, Instagram y Facebook construidos con Forja, el framework de la comunidad Horizontes IA (forjabots.com).',
+      text: 'Construye agentes de IA que resuelven problemas reales: agentes que analizan datos públicos (DANE, ICETEX) cada semana para un programa juvenil en Cali, un asistente con Gemini para SATA, su aplicación de alertas para cultivos, y agentes de venta para WhatsApp, Instagram y Facebook construidos con Forja, el framework de la comunidad Horizontes IA (forjabots.com).',
     }),
   },
   {
