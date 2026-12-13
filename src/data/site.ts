@@ -9,7 +9,7 @@ export const site = {
   email: 'sebastianbastidasricardo@gmail.com',
   github: 'https://github.com/sebastianbastidasricardo',
   linkedin: 'https://www.linkedin.com/in/sebastianbastidas-software/',
-  /** PENDIENTE: subir el PDF a public/cv/ con este nombre. */
+  /** Copia pública del CV, sin teléfono. */
   cv: '/cv/sebastian-bastidas-cv.pdf',
   /** PENDIENTE: usuario/evento de Cal.com, p. ej. "sebastianbastidas/entrevista". */
   calLink: '',
@@ -61,14 +61,14 @@ export const projects: Project[] = [
     title: 'SATA',
     description:
       'Sensores IoT con LoRaWAN y agentes de IA que predicen enfermedades como la botrytis en la floricultura colombiana. Del estudio de mercado a la demo.',
-    href: '',
+    href: 'https://sata-app-nine.vercel.app',
   },
   {
     // Proyecto estrella: va al centro (tarjeta destacada)
     id: 'juventudes',
     title: 'Juventudes Cali',
     description:
-      'App que caracteriza y certifica jóvenes, con agentes que cruzan cada semana datos del DANE e ICETEX. Automatizó el 50% del trabajo del equipo.',
+      'App que caracteriza y certifica jóvenes, con agentes que cruzan cada semana datos del DANE e ICETEX. Automatizó el 50% de la investigación del equipo.',
     href: '',
   },
   {
@@ -88,6 +88,7 @@ export type ToolIcon =
   | 'shadcn'
   | 'html5'
   | 'css3'
+  | 'sass'
   | 'toolcalling'
   | 'meta'
   | 'whatsapp'
@@ -120,6 +121,7 @@ export const stack: StackGroup[] = [
       { label: 'TypeScript', icon: 'typescript' },
       { label: 'React', icon: 'react' },
       { label: 'Tailwind CSS', icon: 'tailwind' },
+      { label: 'SASS', icon: 'sass', joinPrev: true },
       { label: 'shadcn/ui', icon: 'shadcn' },
     ],
   },
