@@ -1,9 +1,10 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { ArrowUpRight, Hammer, Sprout, UsersRound, Wifi, type LucideIcon } from 'lucide-react'
 
 import { GridBackdrop } from '@/components/backgrounds/GridBackdrop'
 import { FloatingCard } from '@/components/cards/FloatingCard'
 import { Reveal } from '@/components/motion/Reveal'
+import { ProjectDialog } from '@/components/sections/ProjectDialog'
 import { projects, type Project } from '@/data/site'
 import { useMediaQuery } from '@/hooks/use-media-query'
 
@@ -20,7 +21,9 @@ const ScrollStack = lazy(() => import('@/components/reactbits/ScrollStack'))
 
 function ProjectCard({ p, i }: { p: Project; i: number }) {
   const Icon = icons[p.id]
+  const [open, setOpen] = useState(false)
   return (
+    <>
     <FloatingCard height={418} glow={glows[i]} featured={i === 1}>
       <article className="flex h-full flex-col">
         <span className="relative inline-flex w-fit text-zinc-700" aria-hidden="true">
@@ -33,15 +36,19 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
           {p.title}
         </h3>
         <p className="mt-5 text-[17px] leading-[1.55] text-zinc-700">{p.description}</p>
-        <a
-          href={p.href || '#proyectos'}
-          {...(p.href && { target: '_blank', rel: 'noreferrer' })}
-          className="mt-auto inline-flex w-fit items-center gap-1.5 text-[17px] font-semibold text-carbon underline-offset-4 hover:underline"
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          aria-label={`Ver proyecto: ${p.title}`}
+          className="mt-auto inline-flex w-fit cursor-pointer items-center gap-1.5 text-[17px] font-semibold text-carbon underline-offset-4 hover:underline"
         >
-          Explorar proyecto <ArrowUpRight className="size-[18px]" strokeWidth={2} />
-        </a>
+          Ver proyecto <ArrowUpRight className="size-[18px]" strokeWidth={2} />
+        </button>
       </article>
     </FloatingCard>
+    <ProjectDialog project={p} open={open} onOpenChange={setOpen} />
+    </>
   )
 }
 

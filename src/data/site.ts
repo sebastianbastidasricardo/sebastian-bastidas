@@ -50,8 +50,14 @@ export interface Project {
   id: 'sata' | 'juventudes' | 'forja'
   title: string
   description: string
-  /** PENDIENTE: enlace del caso de estudio / repositorio. */
-  href: string
+  image: { src: string; alt: string; caption?: string }
+  problem: string
+  work: string[]
+  result: string
+  tech: string[]
+  links: { label: string; href: string }[]
+  /** Se muestra cuando el proyecto no tiene enlaces públicos. */
+  privateNote?: string
 }
 
 export const projects: Project[] = [
@@ -60,7 +66,19 @@ export const projects: Project[] = [
     title: 'SATA',
     description:
       'Sensores IoT con LoRaWAN y agentes de IA que predicen enfermedades como la botrytis en la floricultura colombiana. Del estudio de mercado a la demo.',
-    href: 'https://sata-app-nine.vercel.app',
+    image: { src: '/projects/sata.webp', alt: 'Panel de SATA con temperatura y humedad de tres cultivos' },
+    problem: 'En los cultivos de flores, el moho gris (botrytis) suele detectarse cuando el daño ya ocurrió.',
+    work: [
+      'Construí el panel que muestra la temperatura y la humedad de los sensores LoRaWAN.',
+      'Integré Gemini para estimar el riesgo de botrytis con 48 a 72 horas de anticipación.',
+      'Automaticé las alertas por Telegram y correo.',
+    ],
+    result: 'Una demo funcional que nació de un estudio de mercado del sector.',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Gemini', 'LoRaWAN'],
+    links: [
+      { label: 'Ver demo', href: 'https://sata-app-nine.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/sebastianbastidasricardo/sata-aapp-ai' },
+    ],
   },
   {
     // Proyecto estrella: va al centro (tarjeta destacada)
@@ -68,14 +86,40 @@ export const projects: Project[] = [
     title: 'Juventudes Cali',
     description:
       'App que caracteriza y certifica jóvenes, con agentes que cruzan cada semana datos del DANE e ICETEX. Automatizó el 50% de la investigación del equipo.',
-    href: '',
+    image: { src: '/projects/juventudes.webp', alt: 'Dos pantallas del registro de jóvenes en el celular' },
+    problem: 'El equipo registraba a los jóvenes en papel y dedicaba mucho tiempo a investigar datos, eventos y propuestas.',
+    work: [
+      'Propuse y construí la app de registro, pensada para el celular.',
+      'Agregué la autorización digital de acudientes y certificados verificables con código QR.',
+      'Creé agentes de IA que analizan datos públicos y apoyan las propuestas del programa.',
+    ],
+    result: 'Se probó con 100 jóvenes y se aprobó para llegar a 2.000. Los agentes automatizaron el 50% de la investigación.',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Cloudflare Workers'],
+    links: [],
+    privateNote: 'Sin enlace público: maneja datos privados de jóvenes.',
   },
   {
     id: 'forja',
     title: 'Agentes con Forja',
     description:
       'Agentes de IA que atienden y venden por WhatsApp, Instagram y Facebook, construidos con Forja, el framework de la comunidad Horizontes IA.',
-    href: 'https://forjabots.com',
+    image: {
+      src: '/projects/forja.webp',
+      alt: 'Panel de conversaciones de un agente creado con Forja',
+      caption: 'Panel con datos de ejemplo.',
+    },
+    problem: 'Un negocio no siempre alcanza a responder a tiempo los mensajes de sus clientes.',
+    work: [
+      'Configuré y desplegué agentes con Forja, el framework de la comunidad Horizontes IA.',
+      'Los conecté a WhatsApp, Instagram y Messenger con Meta for Developers.',
+      'Responden preguntas, califican prospectos y agendan reuniones.',
+    ],
+    result: 'Agentes en Cloudflare Workers que pasan la conversación a una persona cuando hace falta.',
+    tech: ['TypeScript', 'Cloudflare Workers', 'Hono', 'Meta for Developers', 'OpenAI'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/sebastianbastidasricardo/forja-sebastian-bastidas---ZETTA' },
+      { label: 'Conocer Forja', href: 'https://forjabots.com' },
+    ],
   },
 ]
 
