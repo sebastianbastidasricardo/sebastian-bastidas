@@ -65,11 +65,11 @@ export const projects: Project[] = [
     id: 'sata',
     title: 'SATA',
     description:
-      'Sensores IoT con LoRaWAN y agentes de IA que predicen enfermedades como la botrytis en la floricultura colombiana. Del estudio de mercado a la demo.',
-    image: { src: '/projects/sata.webp', alt: 'Panel de SATA con temperatura y humedad de tres cultivos' },
+      'Aplicación web que une sensores IoT con LoRaWAN y agentes de IA para predecir enfermedades como la botrytis en la floricultura colombiana. Del estudio de mercado a la demo.',
+    image: { src: '/projects/sata.webp', alt: 'Aplicación web SATA con temperatura y humedad de tres cultivos' },
     problem: 'En los cultivos de flores, el moho gris (botrytis) suele detectarse cuando el daño ya ocurrió.',
     work: [
-      'Construí el panel que muestra la temperatura y la humedad de los sensores LoRaWAN.',
+      'Construí la aplicación web que lee los sensores LoRaWAN y muestra la temperatura y la humedad de cada cultivo.',
       'Integré Gemini para estimar el riesgo de botrytis con 48 a 72 horas de anticipación.',
       'Automaticé las alertas por Telegram y correo.',
     ],
