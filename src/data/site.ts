@@ -38,13 +38,13 @@ export interface Credential {
 }
 
 export const credentials: Credential[] = [
-  // PENDIENTE: títulos de UNESCO y SENA, y enlaces de verificación.
-  { id: 'worldquant', institution: 'WorldQuant University', title: 'Deep Learning Lab / Applied Data Science', year: 2026, verifyUrl: '', inProgress: true },
+  // PENDIENTE: enlaces de verificación.
   { id: 'microsoft', institution: 'Microsoft', title: 'Microsoft Applied Skills: Develop an agent with integrated tools', year: 2026, verifyUrl: '' },
-  { id: 'helsinki', institution: 'University of Helsinki', title: 'Full Stack Open', year: 2026, verifyUrl: '', inProgress: true },
   { id: 'javeriana', institution: 'Pontificia Universidad Javeriana', title: 'Agile Project Management', year: 2026, verifyUrl: '' },
-  { id: 'unesco', institution: 'UNESCO', title: 'Credencial UNESCO', year: 2026, verifyUrl: '' },
-  { id: 'sena', institution: 'SENA', title: 'Credencial SENA', year: 2026, verifyUrl: '' },
+  { id: 'unesco', institution: 'UNESCO', title: 'Artificial Intelligence and the Rule of Law', year: 2026, verifyUrl: '' },
+  { id: 'worldquant', institution: 'WorldQuant University', title: 'Deep Learning Lab / Applied Data Science', year: 2026, verifyUrl: '', inProgress: true },
+  { id: 'helsinki', institution: 'University of Helsinki', title: 'Full Stack Open', year: 2026, verifyUrl: '', inProgress: true },
+  { id: 'sena', institution: 'SENA', title: 'Tecnólogo en Análisis y Desarrollo de Software', year: 2026, verifyUrl: '', inProgress: true },
 ]
 
 export interface Project {
@@ -86,9 +86,8 @@ export type ToolIcon =
   | 'javascript'
   | 'tailwind'
   | 'shadcn'
-  | 'reactbits'
   | 'html5'
-  | 'cli'
+  | 'css3'
   | 'toolcalling'
   | 'meta'
   | 'whatsapp'
@@ -96,7 +95,9 @@ export type ToolIcon =
   | 'node'
   | 'postgresql'
   | 'supabase'
-  | 'aws'
+  | 'express'
+  | 'rest'
+  | 'cloudflare'
   | 'azure'
   | 'vercel'
   | 'git'
@@ -113,20 +114,20 @@ export const stack: StackGroup[] = [
     index: '01',
     title: 'Frontend & UI',
     tools: [
-      { label: 'React', icon: 'react' },
-      { label: 'JavaScript', icon: 'javascript', joinPrev: true },
+      { label: 'HTML5', icon: 'html5' },
+      { label: 'CSS3', icon: 'css3', joinPrev: true },
+      { label: 'JavaScript', icon: 'javascript' },
       { label: 'TypeScript', icon: 'typescript' },
+      { label: 'React', icon: 'react' },
       { label: 'Tailwind CSS', icon: 'tailwind' },
       { label: 'shadcn/ui', icon: 'shadcn' },
-      { label: 'ReactBits', icon: 'reactbits' },
-      { label: 'HTML5 / CSS3', icon: 'html5' },
     ],
   },
   {
     index: '02',
     title: 'AI Agents & Omnicanal',
     tools: [
-      { label: 'CLI Frameworks', icon: 'cli' },
+      { label: 'Microsoft Foundry (Azure)', icon: 'azure' },
       { label: 'Tool Calling / LLMs', icon: 'toolcalling' },
       { label: 'Meta Business', icon: 'meta' },
       { label: 'WhatsApp API', icon: 'whatsapp' },
@@ -138,11 +139,12 @@ export const stack: StackGroup[] = [
     title: 'Backend, Cloud & Ágil',
     tools: [
       { label: 'Node.js', icon: 'node' },
+      { label: 'Express', icon: 'express', joinPrev: true },
+      { label: 'REST APIs', icon: 'rest' },
       { label: 'PostgreSQL', icon: 'postgresql' },
       { label: 'Supabase', icon: 'supabase' },
-      { label: 'AWS', icon: 'aws', joinPrev: true },
-      { label: 'Microsoft Azure', icon: 'azure' },
-      { label: 'Vercel', icon: 'vercel' },
+      { label: 'Vercel', icon: 'vercel', joinPrev: true },
+      { label: 'Cloudflare Workers', icon: 'cloudflare' },
       { label: 'Git & Scrum', icon: 'git' },
     ],
   },

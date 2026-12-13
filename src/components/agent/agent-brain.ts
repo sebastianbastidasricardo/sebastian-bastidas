@@ -68,7 +68,7 @@ const rules: { test: RegExp; reply: () => AgentReply }[] = [
     }),
   },
   {
-    test: /(stack|tecnolog|herramient|react|typescript|node|cloud|aws|azure|backend|frontend)/,
+    test: /(stack|tecnolog|herramient|react|typescript|node|cloud|azure|foundry|backend|frontend)/,
     reply: () => ({
       steps: ['Leo el stack técnico', 'Agrupo por frontend, agentes y cloud'],
       tools: [{ name: 'leer_archivo', argument: 'stack.json', icon: 'file', ms: 800 }],

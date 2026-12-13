@@ -16,12 +16,12 @@ import { useMediaQuery } from '@/hooks/use-media-query'
 import { usePortraitParallax } from '@/hooks/use-portrait-parallax'
 import { cn } from '@/lib/utils'
 
-const tech: { label: string; icon: ToolIconId; wordmark?: boolean }[] = [
+const tech: { label: string; icon: ToolIconId }[] = [
   { label: 'JavaScript', icon: 'javascript' },
   { label: 'TypeScript', icon: 'typescript' },
   { label: 'React', icon: 'react' },
   { label: 'Node.js', icon: 'node' },
-  { label: 'AWS', icon: 'aws', wordmark: true },
+  { label: 'Azure', icon: 'azure' },
 ]
 
 const techColor: Record<string, string> = {
@@ -219,8 +219,8 @@ export function Hero() {
                 style={{ '--brand': techColor[t.icon] } as CSSProperties}
                 className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-[var(--brand)]"
               >
-                <ToolIcon icon={t.icon} mono className={t.wordmark ? 'h-6 translate-y-[3px] lg:h-7' : 'size-[18px] lg:size-5'} />
-                {t.wordmark ? <span className="sr-only">{t.label}</span> : t.label}
+                <ToolIcon icon={t.icon} mono className="size-[18px] lg:size-5" />
+                {t.label}
               </li>
             ))}
           </ul>
