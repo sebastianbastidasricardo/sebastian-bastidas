@@ -6,7 +6,6 @@ import {
   siMeta,
   siNodedotjs,
   siPostgresql,
-  siPython,
   siReact,
   siShadcnui,
   siSupabase,
@@ -30,7 +29,6 @@ const simple: Partial<Record<ToolIconId, SimpleIcon>> = {
   meta: siMeta,
   whatsapp: siWhatsapp,
   telegram: siTelegram,
-  python: siPython,
   node: siNodedotjs,
   postgresql: siPostgresql,
   supabase: siSupabase,
@@ -42,7 +40,6 @@ const simple: Partial<Record<ToolIconId, SimpleIcon>> = {
 export const brandColor: Partial<Record<ToolIconId, string>> = {
   aws: '#FF9900',
   azure: '#1A9BE8',
-  python: '#FFD43B',
 }
 
 export function ToolIcon({

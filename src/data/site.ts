@@ -18,10 +18,8 @@ export const site = {
 } as const
 
 export type InstitutionId =
-  | 'harvard'
   | 'worldquant'
   | 'microsoft'
-  | 'aws'
   | 'helsinki'
   | 'javeriana'
   | 'unesco'
@@ -35,22 +33,16 @@ export interface Credential {
   year: number
   /** URL de verificación. Vacío = pendiente. */
   verifyUrl: string
+  /** Formación sin terminar: se muestra "En curso" en lugar del sello. */
+  inProgress?: boolean
 }
 
 export const credentials: Credential[] = [
-  {
-    id: 'harvard',
-    institution: 'Harvard University',
-    title: 'CS50’s Computer Science for Business Professionals & Aspire Leaders Program',
-    year: 2026,
-    verifyUrl: '',
-  },
-  // PENDIENTE: títulos oficiales y enlaces de verificación de las demás credenciales.
-  { id: 'worldquant', institution: 'WorldQuant University', title: 'Credencial WorldQuant University', year: 2026, verifyUrl: '' },
-  { id: 'microsoft', institution: 'Microsoft', title: 'Credencial Microsoft', year: 2026, verifyUrl: '' },
-  { id: 'aws', institution: 'Amazon Web Services', title: 'Credencial AWS', year: 2026, verifyUrl: '' },
-  { id: 'helsinki', institution: 'University of Helsinki', title: 'Credencial University of Helsinki', year: 2026, verifyUrl: '' },
-  { id: 'javeriana', institution: 'Pontificia Universidad Javeriana', title: 'Credencial Pontificia Universidad Javeriana', year: 2026, verifyUrl: '' },
+  // PENDIENTE: títulos de UNESCO y SENA, y enlaces de verificación.
+  { id: 'worldquant', institution: 'WorldQuant University', title: 'Deep Learning Lab / Applied Data Science', year: 2026, verifyUrl: '', inProgress: true },
+  { id: 'microsoft', institution: 'Microsoft', title: 'Microsoft Applied Skills: Develop an agent with integrated tools', year: 2026, verifyUrl: '' },
+  { id: 'helsinki', institution: 'University of Helsinki', title: 'Full Stack Open', year: 2026, verifyUrl: '', inProgress: true },
+  { id: 'javeriana', institution: 'Pontificia Universidad Javeriana', title: 'Agile Project Management', year: 2026, verifyUrl: '' },
   { id: 'unesco', institution: 'UNESCO', title: 'Credencial UNESCO', year: 2026, verifyUrl: '' },
   { id: 'sena', institution: 'SENA', title: 'Credencial SENA', year: 2026, verifyUrl: '' },
 ]
@@ -81,10 +73,10 @@ export const projects: Project[] = [
   },
   {
     id: 'forja',
-    title: 'Forja',
+    title: 'Agentes con Forja',
     description:
-      'Framework de chatbots y agentes de IA que venden por las redes sociales de cada empresa en Meta: WhatsApp, Instagram y Facebook.',
-    href: '',
+      'Agentes de IA que atienden y venden por WhatsApp, Instagram y Facebook, construidos con Forja, el framework de la comunidad Horizontes IA.',
+    href: 'https://forjabots.com',
   },
 ]
 
@@ -101,7 +93,6 @@ export type ToolIcon =
   | 'meta'
   | 'whatsapp'
   | 'telegram'
-  | 'python'
   | 'node'
   | 'postgresql'
   | 'supabase'
@@ -123,6 +114,7 @@ export const stack: StackGroup[] = [
     title: 'Frontend & UI',
     tools: [
       { label: 'React', icon: 'react' },
+      { label: 'JavaScript', icon: 'javascript', joinPrev: true },
       { label: 'TypeScript', icon: 'typescript' },
       { label: 'Tailwind CSS', icon: 'tailwind' },
       { label: 'shadcn/ui', icon: 'shadcn' },
@@ -139,7 +131,6 @@ export const stack: StackGroup[] = [
       { label: 'Meta Business', icon: 'meta' },
       { label: 'WhatsApp API', icon: 'whatsapp' },
       { label: 'Telegram API', icon: 'telegram' },
-      { label: 'Deep Learning / Python', icon: 'python' },
     ],
   },
   {

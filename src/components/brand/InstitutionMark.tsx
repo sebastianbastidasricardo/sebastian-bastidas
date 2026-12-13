@@ -12,19 +12,6 @@ export function InstitutionMark({ id }: { id: InstitutionId }) {
   if (src) return <img src={src} alt="" className="max-h-24 w-auto max-w-[80%]" />
 
   switch (id) {
-    case 'harvard':
-      return (
-        <div className="flex items-center gap-3">
-          <svg viewBox="0 0 40 46" className="h-12 w-auto" aria-hidden="true">
-            <path d="M2 2h36v20c0 11-8 18-18 22C10 40 2 33 2 22z" fill="none" stroke="currentColor" strokeWidth="2.5" />
-            <path d="M8 9h11v8H8zM21 9h11v8H21zM12 21h16v8H12z" fill="currentColor" opacity=".85" />
-          </svg>
-          <div className="font-serif leading-none">
-            <div className="text-[30px] tracking-[0.02em]">HARVARD</div>
-            <div className="mt-1 text-center text-[15px] tracking-[0.18em]">UNIVERSITY</div>
-          </div>
-        </div>
-      )
     case 'worldquant':
       return (
         <div className="flex items-center gap-2.5">
@@ -48,16 +35,6 @@ export function InstitutionMark({ id }: { id: InstitutionId }) {
             <path d="M1 1h10v10H1zM12 1h10v10H12zM1 12h10v10H1zM12 12h10v10H12z" />
           </svg>
           <span className="text-[34px] font-semibold tracking-[-0.02em]">Microsoft</span>
-        </div>
-      )
-    case 'aws':
-      return (
-        <div className="flex flex-col items-center leading-none">
-          <span className="text-[56px] font-semibold tracking-[-0.04em]">aws</span>
-          <svg viewBox="0 0 120 24" className="-mt-2 h-6 w-32" aria-hidden="true">
-            <path d="M6 6c30 18 76 18 104 2" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-            <path d="M100 3l12 4-6 11" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
         </div>
       )
     case 'helsinki':

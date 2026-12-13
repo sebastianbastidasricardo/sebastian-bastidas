@@ -15,7 +15,7 @@ type Milestone = { when: string; title: string; body: string; icon: LucideIcon; 
 const milestones: Milestone[] = [
   { when: '2025', title: 'SATA', body: 'Aprendí IoT y LoRaWAN para predecir la botrytis.', icon: Sprout, project: 'sata' },
   { when: '2026', title: 'Juventudes Cali', body: 'Mis agentes hacen el 50% del trabajo del equipo.', icon: UsersRound, project: 'juventudes' },
-  { when: '2026', title: 'Forja', body: 'Agentes que venden por WhatsApp, Instagram y Facebook.', icon: Hammer, project: 'forja' },
+  { when: '2026', title: 'Agentes con Forja', body: 'Venden por WhatsApp, Instagram y Facebook.', icon: Hammer, project: 'forja' },
   { when: 'Ene 2027', title: '¿Tu equipo?', body: 'Busco mi práctica para crecer junto a gente con más experiencia.', icon: Handshake },
 ]
 

@@ -28,6 +28,12 @@ const normalize = (s: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
 
+const credentialList = (inProgress: boolean) =>
+  credentials
+    .filter((c) => !!c.inProgress === inProgress)
+    .map((c) => `• ${c.institution}: ${c.title}`)
+    .join('\n')
+
 const rules: { test: RegExp; reply: () => AgentReply }[] = [
   {
     test: /(disponib|cuando|inicio|empez|sena|aprendiz|contrato|practica)/,
@@ -77,15 +83,15 @@ const rules: { test: RegExp; reply: () => AgentReply }[] = [
         { name: 'buscar_proyectos', argument: 'tag = agentes', icon: 'search', ms: 900 },
         { name: 'leer_archivo', argument: 'integraciones.md', icon: 'file', ms: 700 },
       ],
-      text: 'Construye agentes de IA que resuelven problemas reales: agentes que analizan datos públicos (DANE, ICETEX) cada semana para un programa juvenil en Cali, agentes predictivos contra la botrytis en floricultura y Forja, su framework de agentes de venta para WhatsApp, Instagram y Facebook. Todos con tool calling sobre LLMs, como esta conversación.',
+      text: 'Construye agentes de IA que resuelven problemas reales: agentes que analizan datos públicos (DANE, ICETEX) cada semana para un programa juvenil en Cali, agentes predictivos contra la botrytis en floricultura y agentes de venta para WhatsApp, Instagram y Facebook construidos con Forja, el framework de la comunidad Horizontes IA (forjabots.com).',
     }),
   },
   {
-    test: /(credencial|certific|harvard|estudi|formacion|universidad|curso)/,
+    test: /(credencial|certific|estudi|formacion|universidad|curso)/,
     reply: () => ({
       steps: ['Consulto credenciales verificables', 'Ordeno por institución'],
       tools: [{ name: 'verificar_credenciales', argument: `${credentials.length} registros`, icon: 'search', ms: 1000 }],
-      text: `Cuenta con formación respaldada por ${credentials.map((c) => c.institution).join(', ')}. Destacado: ${credentials[0].title} (${credentials[0].institution}, ${credentials[0].year}).`,
+      text: `Credenciales obtenidas:\n${credentialList(false)}\nEn curso:\n${credentialList(true)}`,
     }),
   },
   {

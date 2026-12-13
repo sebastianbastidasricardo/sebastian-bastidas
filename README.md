@@ -6,8 +6,8 @@ Personal website and portfolio of **Sebastián Bastidas Ricardo**, a Software An
 
 ## What's inside
 
-- **Projects:** SATA (IoT + AI to predict botrytis in flower crops), Juventudes Cali (agents that automate half of a youth program's work) and Forja (AI sales agents for WhatsApp, Instagram and Facebook).
-- **AI agent chat:** a chat to ask about my profile, being integrated with Forja, my AI agent framework.
+- **Projects:** SATA (IoT + AI to predict botrytis in flower crops), Juventudes Cali (agents that automate half of a youth program's work) and AI sales agents for WhatsApp, Instagram and Facebook, built with [Forja](https://forjabots.com), a framework by the Horizontes IA community.
+- **AI agent chat:** a chat to ask about my profile, being integrated with Forja.
 - **Timeline, credentials and tech stack** sections.
 - **Desktop:** 3D section transitions on scroll and interactive typography.
 - **Mobile-first layout**, lazy-loaded heavy components and support for reduced motion.

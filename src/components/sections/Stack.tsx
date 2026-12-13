@@ -21,6 +21,8 @@ function toRows(tools: Tool[]): Tool[][] {
 
 export function Stack() {
   const compact = useMediaQuery('(max-width: 1023px)')
+  // en celulares angostos los pills ocupan más filas
+  const narrow = useMediaQuery('(max-width: 389px)')
   return (
     <section id="stack" aria-labelledby="stack-title" className="relative isolate overflow-hidden">
       <div className="border-b border-white/10">
@@ -40,7 +42,7 @@ export function Stack() {
           {stack.map((g, i) => (
             <li key={g.index}>
               <Reveal delay={compact ? 0 : i * 0.12}>
-              <FloatingCard height={compact ? (i === 1 ? 436 : 330) : 472} glow={glows[i]} featured={i === 1} bodyClassName="p-8">
+              <FloatingCard height={compact ? (narrow ? [434, 400, 430] : [384, 400, 330])[i] : 472} glow={glows[i]} featured={i === 1} bodyClassName="p-8">
                 <h3 className="min-h-[2.3em] text-[clamp(1.5rem,2.25vw,2.05rem)] font-bold leading-[1.15] tracking-[-0.025em]">
                   <span className="text-zinc-500">{g.index} /</span> {g.title}
                 </h3>

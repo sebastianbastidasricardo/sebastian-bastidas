@@ -35,6 +35,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
         <p className="mt-5 text-[17px] leading-[1.55] text-zinc-700">{p.description}</p>
         <a
           href={p.href || '#proyectos'}
+          {...(p.href && { target: '_blank', rel: 'noreferrer' })}
           className="mt-auto inline-flex w-fit items-center gap-1.5 text-[17px] font-semibold text-carbon underline-offset-4 hover:underline"
         >
           Explorar proyecto <ArrowUpRight className="size-[18px]" strokeWidth={2} />

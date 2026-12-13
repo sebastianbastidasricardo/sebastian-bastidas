@@ -33,7 +33,7 @@ const icon = (Icon: typeof Layers) => <Icon className="size-4" strokeWidth={1.75
 const sources: PromptBarSource[] = [
   { key: 'proyectos', name: 'Proyectos', description: 'SATA, Agentes IA, Portal Juvenil', icon: icon(FolderGit2) },
   { key: 'stack', name: 'Stack', description: 'Frontend, agentes y cloud', icon: icon(Layers) },
-  { key: 'credenciales', name: 'Credenciales', description: 'Harvard, AWS, Microsoft…', icon: icon(BadgeCheck) },
+  { key: 'credenciales', name: 'Credenciales', description: 'Microsoft, Javeriana, Helsinki…', icon: icon(BadgeCheck) },
   { key: 'disponibilidad', name: 'Disponibilidad', description: 'Contrato SENA · Ene 2027', icon: icon(CalendarClock) },
 ]
 

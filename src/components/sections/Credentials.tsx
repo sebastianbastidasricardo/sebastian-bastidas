@@ -61,7 +61,7 @@ export function Credentials() {
         )}
 
         <Reveal className="hidden md:block">
-        <ul className="grid grid-cols-2 md:ml-[52px] lg:grid-cols-4">
+        <ul className="grid grid-cols-2 md:ml-[52px] lg:grid-cols-3">
           {credentials.map((c, i) => (
             <CredentialCell
               key={c.id}
@@ -95,18 +95,18 @@ function CredentialCell({
   onHide: () => void
   onToggle: () => void
 }) {
-  const col4 = index % 4
-  const row4 = Math.floor(index / 4)
+  const col = index % 3
+  const row = Math.floor(index / 3)
 
   return (
     <li
       className={cn(
         'relative border-white/10',
         // líneas finas: verticales entre columnas, horizontal entre filas y en el borde superior
-        col4 < 3 && 'lg:border-r',
-        row4 === 0 && 'lg:border-b lg:border-t',
+        col < 2 && 'lg:border-r',
+        row === 0 && 'lg:border-b lg:border-t',
         index % 2 === 0 && 'max-lg:border-r',
-        index < 6 && 'max-lg:border-b',
+        index < 4 && 'max-lg:border-b',
         index === 0 && 'lg:border-t-transparent',
       )}
     >
@@ -156,9 +156,15 @@ function CredentialCell({
             <p className="flex-1 text-[17px] leading-snug text-white/90">
               {c.title} <span className="text-white/50">•</span> {c.year}
             </p>
-            <BadgeCheck className="size-6 shrink-0 fill-cyan-glow text-ink" strokeWidth={2} aria-label="Credencial verificada" />
+            {!c.inProgress && (
+              <BadgeCheck className="size-6 shrink-0 fill-cyan-glow text-ink" strokeWidth={2} aria-label="Credencial obtenida" />
+            )}
           </div>
-          {c.verifyUrl ? (
+          {c.inProgress ? (
+            <span className="mt-4 inline-flex items-center gap-2 text-[15px] text-amber-glow">
+              <span className="size-1.5 rounded-full bg-amber-glow" aria-hidden="true" /> En curso
+            </span>
+          ) : c.verifyUrl ? (
             <a
               href={c.verifyUrl}
               target="_blank"
