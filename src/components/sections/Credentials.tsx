@@ -48,7 +48,12 @@ export function Credentials() {
         <div className="-mx-6 min-h-[76px] md:hidden">
           <Suspense fallback={null}>
           <LogoLoop
-            logos={credentials.map((c) => ({ node: <InstitutionMark id={c.id} />, title: c.title }))}
+            logos={credentials.map((c) => ({
+              node: <InstitutionMark id={c.id} />,
+              title: c.title,
+              href: c.verifyUrl || undefined,
+              ariaLabel: `${c.institution}: ${c.title}`,
+            }))}
             speed={42}
             logoHeight={76}
             gap={56}

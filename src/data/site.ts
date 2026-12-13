@@ -38,10 +38,9 @@ export interface Credential {
 }
 
 export const credentials: Credential[] = [
-  // PENDIENTE: enlaces de verificación.
-  { id: 'microsoft', institution: 'Microsoft', title: 'Microsoft Applied Skills: Develop an agent with integrated tools', year: 2026, verifyUrl: '' },
-  { id: 'javeriana', institution: 'Pontificia Universidad Javeriana', title: 'Agile Project Management', year: 2026, verifyUrl: '' },
-  { id: 'unesco', institution: 'UNESCO', title: 'Artificial Intelligence and the Rule of Law', year: 2026, verifyUrl: '' },
+  { id: 'microsoft', institution: 'Microsoft', title: 'Microsoft Applied Skills: Develop an agent with integrated tools', year: 2026, verifyUrl: 'https://learn.microsoft.com/es-es/users/sebastianbastidas-2708/credentials/69504225370c0f70' },
+  { id: 'javeriana', institution: 'Pontificia Universidad Javeriana', title: 'Gestión ágil de proyectos', year: 2026, verifyUrl: 'https://courses.edx.org/certificates/f3609c9b900245aeaf346db04e8bfd19' },
+  { id: 'unesco', institution: 'UNESCO', title: 'Artificial Intelligence and the Rule of Law', year: 2026, verifyUrl: 'https://drive.google.com/file/d/1IY7bQ4pH0-sg8tu0PNpAOwsKlEXwuZgb/view' },
   { id: 'worldquant', institution: 'WorldQuant University', title: 'Deep Learning Lab / Applied Data Science', year: 2026, verifyUrl: '', inProgress: true },
   { id: 'helsinki', institution: 'University of Helsinki', title: 'Full Stack Open', year: 2026, verifyUrl: '', inProgress: true },
   { id: 'sena', institution: 'SENA', title: 'Tecnólogo en Análisis y Desarrollo de Software', year: 2026, verifyUrl: '', inProgress: true },
