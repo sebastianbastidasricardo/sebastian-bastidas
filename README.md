@@ -2,6 +2,8 @@
 
 Personal website and portfolio of **Sebastián Bastidas Ricardo**, a Software Analysis and Development student at SENA in Cali, Colombia. Available for an internship (SENA apprenticeship contract) starting January 2027.
 
+**Live site:** [sebastianbastidas.pages.dev](https://sebastianbastidas.pages.dev)
+
 ![Home page of the website](docs/screenshot-desktop.jpg)
 
 ## What's inside
