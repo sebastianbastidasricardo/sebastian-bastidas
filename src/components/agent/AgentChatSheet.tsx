@@ -96,7 +96,7 @@ export function AgentChatSheet({ open, onOpenChange }: { open: boolean; onOpenCh
               <Sparkles className="size-4 text-cyan-300" strokeWidth={1.75} />
             </span>
             <div>
-              <SheetTitle className="text-[15px] font-medium text-white">Agente IA de Sebastián</SheetTitle>
+              <SheetTitle className="text-[15px] font-medium text-white">Agente IA de Sebastian</SheetTitle>
               <SheetDescription className="flex items-center gap-1.5 text-[12px] text-white/50">
                 <span className="size-1.5 rounded-full bg-cyan-400" /> En línea · usa herramientas en vivo
               </SheetDescription>

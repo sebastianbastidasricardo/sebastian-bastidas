@@ -1,6 +1,6 @@
-# Sebastián Bastidas — Full Stack Developer & AI Agents
+# Sebastian Bastidas — Full Stack Developer & AI Agents
 
-Personal website and portfolio of **Sebastián Bastidas Ricardo**, a Software Analysis and Development student at SENA in Cali, Colombia. Available for an internship (SENA apprenticeship contract) starting January 2027.
+Personal website and portfolio of **Sebastian Bastidas Ricardo**, a Software Analysis and Development student at SENA in Cali, Colombia. Available for an internship (SENA apprenticeship contract) starting January 2027.
 
 **Live site:** [sebastianbastidas.pages.dev](https://sebastianbastidas.pages.dev)
 
@@ -34,6 +34,6 @@ npm run build    # production build
 
 ## License and personal content
 
-© 2026 Sebastián Bastidas Ricardo. All rights reserved.
+© 2026 Sebastian Bastidas Ricardo. All rights reserved.
 
 The source code is public for reference and review only. **My photos, name, personal information and written content may not be copied, reused, modified or distributed** in any form, including for AI training or to create other websites, without my written permission.

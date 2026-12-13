@@ -4,8 +4,8 @@
  */
 
 export const site = {
-  name: 'Sebastián Bastidas',
-  fullName: 'Sebastián Bastidas Ricardo',
+  name: 'Sebastian Bastidas',
+  fullName: 'Sebastian Bastidas Ricardo',
   email: 'sebastianbastidasricardo@gmail.com',
   github: 'https://github.com/sebastianbastidasricardo',
   linkedin: 'https://www.linkedin.com/in/sebastianbastidas-software/',

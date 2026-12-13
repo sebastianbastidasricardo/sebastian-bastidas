@@ -40,7 +40,7 @@ const rules: { test: RegExp; reply: () => AgentReply }[] = [
     reply: () => ({
       steps: ['Identifico la pregunta: disponibilidad', 'Consulto el calendario de contratación'],
       tools: [{ name: 'consultar_agenda', argument: 'contrato SENA', icon: 'search', ms: 900 }],
-      text: 'Sebastián está disponible para un Contrato de Aprendizaje SENA con inicio en enero de 2027, en modalidad remota, híbrida o presencial, desde Cali.',
+      text: 'Sebastian está disponible para un Contrato de Aprendizaje SENA con inicio en enero de 2027, en modalidad remota, híbrida o presencial, desde Cali.',
     }),
   },
   {
@@ -56,7 +56,7 @@ const rules: { test: RegExp; reply: () => AgentReply }[] = [
     reply: () => ({
       steps: ['Leo su perfil', 'Resumo formación, motivación e inglés'],
       tools: [{ name: 'leer_archivo', argument: 'sobre-mi.md', icon: 'file', ms: 800 }],
-      text: 'Sebastián estudia Análisis y Desarrollo de Software en el SENA, en Cali, y está terminando la etapa lectiva. Lo que más lo motiva es resolver problemas reales: como voluntario propuso y construyó la plataforma y los agentes que hoy hacen la mitad de la investigación de un programa juvenil. Tiene inglés C1 (EF SET) y busca su práctica para enero de 2027.',
+      text: 'Sebastian estudia Análisis y Desarrollo de Software en el SENA, en Cali, y está terminando la etapa lectiva. Lo que más lo motiva es resolver problemas reales: como voluntario propuso y construyó la plataforma y los agentes que hoy hacen la mitad de la investigación de un programa juvenil. Tiene inglés C1 (EF SET) y busca su práctica para enero de 2027.',
     }),
   },
   {
@@ -133,7 +133,7 @@ export function answer(question: string): AgentReply {
 }
 
 export const suggestions = [
-  '¿Quién es Sebastián?',
+  '¿Quién es Sebastian?',
   '¿Cuáles son sus proyectos principales?',
   '¿Cuál es su stack?',
   '¿Cómo lo contacto?',
