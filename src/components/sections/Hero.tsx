@@ -227,8 +227,8 @@ export function Hero() {
               sizes={PORTRAIT_SIZES}
               className="relative h-full w-full object-contain object-bottom"
             />
-            <div className="portrait-shadow absolute inset-0 bg-[linear-gradient(to_top,#040608_0%,rgba(4,6,8,0.92)_12%,rgba(4,6,8,0.6)_22%,rgba(4,6,8,0.2)_31%,transparent_38%)]" />
-            <div className={shadowLeft} />
+            {/* Degradado simple, sin recortar por la silueta: esa máscara bloqueaba el celular al cargar */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,#040608_4%,rgba(4,6,8,0.9)_13%,rgba(4,6,8,0.55)_22%,rgba(4,6,8,0.18)_30%,transparent_37%)]" />
           </div>
         </div>
 
