@@ -11,8 +11,8 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/sebastianbastidas-software/',
   /** Copia pública del CV, sin teléfono. */
   cv: '/cv/sebastian-bastidas-cv.pdf',
-  /** PENDIENTE: usuario/evento de Cal.com, p. ej. "sebastianbastidas/entrevista". */
-  calLink: '',
+  /** Evento de Cal.com donde se agenda la entrevista (usuario/evento). */
+  calLink: 'sebastian-bastidas-ricardo-0w1elt/interview',
   /** Certificado de inglés C1. */
   englishCert: 'https://cert.efset.org/en/JbVz9b',
   photo: '/images/sebastian-hero.png',
