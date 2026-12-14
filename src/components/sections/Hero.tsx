@@ -158,8 +158,8 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="shell relative flex flex-col pt-[88px] lg:min-h-[100svh] lg:justify-center lg:pt-24 lg:pb-16">
-        <div className="relative z-10 max-w-[860px] pl-0 lg:pl-[52px] min-[1760px]:max-w-none">
+      <div className="shell relative flex flex-col pt-[88px] phone-desktop:pt-[150px] lg:min-h-[100svh] lg:justify-center lg:pt-24 lg:pb-16">
+        <div className="relative z-10 max-w-[860px] pl-0 phone-desktop:max-w-none lg:pl-[52px] min-[1760px]:max-w-none">
           <h1 className="sr-only">
             {site.name} — Full Stack Developer &amp; AI Agents
           </h1>
@@ -168,9 +168,9 @@ export function Hero() {
             {/* Firma editorial: nombre + ciudad, sin competir con el título */}
             <div
               id="hero-name"
-              className="group/name pointer-events-auto min-[1760px]:basis-full animate-in fade-in mb-4 flex items-center gap-3 text-[12px] font-medium tracking-[0.22em] text-white/80 uppercase duration-1000 lg:mb-6 lg:gap-4 lg:text-[14px] lg:tracking-[0.26em]"
+              className="group/name pointer-events-auto min-[1760px]:basis-full animate-in fade-in mb-4 flex items-center gap-3 text-[12px] font-medium tracking-[0.22em] text-white/80 uppercase duration-1000 phone-desktop:mb-9 phone-desktop:gap-6 phone-desktop:text-[25px] lg:mb-6 lg:gap-4 lg:text-[14px] lg:tracking-[0.26em]"
             >
-              <span className="h-px w-7 bg-amber-glow shadow-[0_0_8px_rgba(245,158,11,0.8)] transition-[width] duration-500 ease-out lg:w-10 lg:group-hover/name:w-16" aria-hidden="true" />
+              <span className="h-px w-7 bg-amber-glow shadow-[0_0_8px_rgba(245,158,11,0.8)] transition-[width] duration-500 ease-out phone-desktop:w-16 lg:w-10 lg:group-hover/name:w-16" aria-hidden="true" />
               <span>
                 {site.name}
                 <span className="text-white/45 max-[350px]:hidden"> · Cali<span className="hidden sm:inline">, Colombia</span></span>
@@ -179,27 +179,27 @@ export function Hero() {
             {Live ? (
               <Live label="Full Stack" containerRef={sectionRef} {...proximity} className="block text-[clamp(2.6rem,12.4vw,3.6rem)] leading-[0.98] font-bold tracking-[-0.045em] text-white lg:text-[clamp(3rem,5.7vw,5.6rem)] min-[1760px]:text-[min(4vw,5.6rem)] min-[1760px]:leading-[1.02]" />
             ) : (
-              <WordsIn text="Full Stack" className="text-[clamp(2.6rem,12.4vw,3.6rem)] leading-[0.98] font-bold tracking-[-0.045em] text-white lg:text-[clamp(3rem,5.7vw,5.6rem)] min-[1760px]:text-[min(4vw,5.6rem)] min-[1760px]:leading-[1.02]" />
+              <WordsIn text="Full Stack" className="text-[clamp(2.6rem,12.4vw,3.6rem)] phone-desktop:text-[12.4vw] leading-[0.98] font-bold tracking-[-0.045em] text-white lg:text-[clamp(3rem,5.7vw,5.6rem)] min-[1760px]:text-[min(4vw,5.6rem)] min-[1760px]:leading-[1.02]" />
             )}
-            <div className="flex flex-wrap items-baseline gap-x-[0.24em] text-[clamp(2.6rem,12.4vw,3.6rem)] leading-[1.02] lg:text-[clamp(3rem,5.7vw,5.6rem)] min-[1760px]:text-[min(4vw,5.6rem)] min-[1760px]:contents">
+            <div className="flex flex-wrap items-baseline gap-x-[0.24em] text-[clamp(2.6rem,12.4vw,3.6rem)] phone-desktop:text-[12.4vw] leading-[1.02] lg:text-[clamp(3rem,5.7vw,5.6rem)] min-[1760px]:text-[min(4vw,5.6rem)] min-[1760px]:contents">
               {Live ? (
                 <Live label="Developer" containerRef={sectionRef} {...proximity} className="font-bold tracking-[-0.045em] text-white" />
               ) : (
                 <WordsIn text="Developer" delay={0.12} className="font-bold tracking-[-0.045em] text-white" />
               )}
               {/* Un reflejo cálido lo recorre cada ~10 s */}
-              <span className="word block font-serif font-normal tracking-[-0.01em] text-white [font-size:1.08em] lg:basis-full" style={{ '--d': '0.26s' } as CSSProperties}>
+              <span className="word block font-serif font-normal tracking-[-0.01em] text-white [font-size:1.08em] phone-desktop:basis-full lg:basis-full" style={{ '--d': '0.26s' } as CSSProperties}>
                 <span className="shine inline-block">&amp; AI Agents</span>
               </span>
             </div>
           </div>
 
-          <div className="mt-5 h-px max-w-[790px] bg-white/20 lg:mt-6 min-[1760px]:max-w-[calc(min(4vw,5.6rem)*10)]" />
+          <div className="mt-5 h-px max-w-[790px] bg-white/20 phone-desktop:mt-11 phone-desktop:max-w-none lg:mt-6 min-[1760px]:max-w-[calc(min(4vw,5.6rem)*10)]" />
 
           {/* Palabras clave del stack: estáticas, en tono de ficha técnica */}
           <ul
             aria-label="Main technologies"
-            className="mt-4 flex items-center justify-between gap-x-2 text-[clamp(11px,3.35vw,14px)] font-medium text-white/75 sm:justify-start sm:gap-x-6 lg:mt-6 lg:flex-wrap lg:gap-y-3 lg:tracking-[0.14em] lg:text-white/65 lg:uppercase lg:max-w-[min(790px,calc(100vw-640px))] lg:gap-x-6 lg:text-[13px]"
+            className="mt-4 flex items-center justify-between gap-x-2 text-[clamp(11px,3.35vw,14px)] font-medium text-white/75 sm:justify-start sm:gap-x-6 phone-desktop:mt-9 phone-desktop:justify-between phone-desktop:text-[24px] lg:mt-6 lg:flex-wrap lg:gap-y-3 lg:tracking-[0.14em] lg:text-white/65 lg:uppercase lg:max-w-[min(790px,calc(100vw-640px))] lg:gap-x-6 lg:text-[13px]"
           >
             {tech.map((t) => (
               <li
@@ -207,7 +207,7 @@ export function Hero() {
                 style={{ '--brand': techColor[t.icon] } as CSSProperties}
                 className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-[var(--brand)]"
               >
-                <ToolIcon icon={t.icon} mono className="hidden size-5 sm:block" />
+                <ToolIcon icon={t.icon} mono className="hidden size-5 sm:block phone-desktop:size-8" />
                 {t.label}
               </li>
             ))}
@@ -221,7 +221,7 @@ export function Hero() {
           El mentón está al 71% de la foto: se ancla justo encima de los botones y el buzo sigue por detrás. */}
       <div className="relative mt-3 flex min-h-[310px] flex-1 flex-col lg:hidden">
         <div className="relative min-h-0 flex-1">
-          <div className="absolute bottom-0 left-1/2 aspect-square h-[141%] max-h-[560px] -translate-x-1/2 translate-y-[29%] [mask-image:linear-gradient(to_bottom,#000_76%,transparent_95%),linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)] [mask-composite:intersect] [-webkit-mask-composite:source-in] sm:max-h-[720px]">
+          <div className="absolute bottom-0 left-1/2 aspect-square h-[141%] max-h-[560px] -translate-x-1/2 translate-y-[29%] [mask-image:linear-gradient(to_bottom,#000_76%,transparent_95%),linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)] [mask-composite:intersect] [-webkit-mask-composite:source-in] sm:max-h-[720px] phone-desktop:max-h-[1300px]">
             <Portrait
               alt={`Portrait of ${site.fullName}`}
               sizes={PORTRAIT_SIZES}
@@ -235,7 +235,7 @@ export function Hero() {
         <HeroActions
           onChat={openChat}
           onWarm={warmChat}
-          className="shell relative z-10 flex-col items-stretch gap-4 pt-2 pb-7 sm:items-center [&>a]:self-center [&>div]:w-full sm:[&>div]:w-auto [&_button]:w-full sm:[&_button]:w-auto"
+          className="shell relative z-10 flex-col items-stretch gap-4 pt-2 pb-7 sm:items-center [&>a]:self-center [&>div]:w-full sm:[&>div]:w-auto [&_button]:w-full sm:[&_button]:w-auto phone-desktop:gap-9 phone-desktop:pb-16 phone-desktop:[&_button]:h-[116px] phone-desktop:[&_button]:rounded-full phone-desktop:[&_button]:px-20 phone-desktop:[&_button]:text-[36px] phone-desktop:[&>a]:text-[34px] phone-desktop:[&_svg]:size-9"
         />
       </div>
 

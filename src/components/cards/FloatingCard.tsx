@@ -15,8 +15,13 @@ export function FloatingCard({ children, height }: { children: ReactNode; height
     return (
       <div
         // la sombra hacia arriba separa las tarjetas cuando se apilan en celular
-        className={cn('relative overflow-hidden rounded-[20px] bg-alabaster text-carbon shadow-[0_-10px_34px_-6px_rgba(0,0,0,0.35)]', body)}
-        style={{ height }}
+        // en pantallas medianas táctiles crece con el texto, para que nada quede cortado
+        className={cn(
+          'relative h-(--h) overflow-hidden rounded-[20px] bg-alabaster text-carbon shadow-[0_-10px_34px_-6px_rgba(0,0,0,0.35)]',
+          'md:flex md:h-full md:min-h-(--h) md:flex-col md:[&>article]:h-auto md:[&>article]:flex-1 md:[&>article>button]:pt-7 phone-desktop:p-8',
+          body,
+        )}
+        style={{ '--h': `${height}px` } as CSSProperties}
       >
         {children}
       </div>

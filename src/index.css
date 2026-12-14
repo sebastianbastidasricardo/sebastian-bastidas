@@ -27,6 +27,9 @@
 @custom-variant dark (&:is(.dark *));
 /* Mouse y pantalla mediana o grande. Lo demás (celular, tablet) va sin efectos pesados. */
 @custom-variant fine (@media (pointer: fine) and (min-width: 768px));
+/* Teléfono con "Sitio de escritorio" activado: pantalla táctil de ~980px de ancho y muy alta.
+   Ni los celulares normales, ni las tabletas, ni los computadores cumplen las cuatro condiciones. */
+@custom-variant phone-desktop (@media (pointer: coarse) and (min-width: 900px) and (max-width: 1023px) and (max-aspect-ratio: 13/20));
 
 @theme inline {
     --font-heading: var(--font-sans);

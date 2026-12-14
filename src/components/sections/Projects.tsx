@@ -42,7 +42,7 @@ function ProjectCard({ p }: { p: Project }) {
           }}
           aria-haspopup="dialog"
           aria-label={`View project: ${p.title}`}
-          className="mt-auto inline-flex w-fit cursor-pointer items-center gap-1.5 text-[17px] font-semibold text-carbon underline-offset-4 hover:underline"
+          className="mt-auto inline-flex w-fit shrink-0 cursor-pointer items-center gap-1.5 text-[17px] font-semibold text-carbon underline-offset-4 hover:underline"
         >
           View project <ArrowUpRight className="size-[18px]" strokeWidth={2} />
         </button>
@@ -75,7 +75,7 @@ export function Projects() {
               className="max-md:sticky max-md:top-[calc(12svh+var(--i)*20px)] max-md:mb-[calc((2-var(--i))*20px)] max-md:not-first:mt-12"
               style={{ '--i': i } as CSSProperties}
             >
-              <Reveal delay={i * 0.12} className="max-md:[--d:0s]!">
+              <Reveal delay={i * 0.12} className="max-md:[--d:0s]! md:h-full">
                 <ProjectCard p={p} />
               </Reveal>
             </li>
