@@ -13,7 +13,7 @@ type Milestone = { when: string; title: string; body: string; project?: string }
 /** La trayectoria en cuatro hitos; cada proyecto lleva a su tarjeta y el último invita a hablar. */
 const milestones: Milestone[] = [
   { when: '2025 – 2026', title: 'SATA', body: 'I learned IoT and LoRaWAN to warn growers about botrytis risk.', project: 'sata' },
-  { when: '2026', title: 'Juventudes Cali', body: "My agents do 50% of the team's research.", project: 'juventudes' },
+  { when: '2026', title: 'Cali Youth Platform', body: "My agents do 50% of the team's research.", project: 'juventudes' },
   { when: '2026', title: 'AI Agents with Forja', body: 'They sell on WhatsApp, Instagram and Facebook.', project: 'forja' },
   { when: 'Jan 2027', title: 'Your team?', body: 'I want an internship where I can grow with experienced people.' },
 ]

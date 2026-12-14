@@ -83,7 +83,7 @@ export const projects: Project[] = [
   {
     // Proyecto estrella: va al centro (tarjeta destacada)
     id: 'juventudes',
-    title: 'Juventudes Cali',
+    title: 'Cali Youth Platform',
     description:
       'App that registers and certifies young people, with AI agents that analyze public data every week. It automated 50% of the team’s research.',
     image: { src: '/projects/juventudes.webp', alt: 'Two screens of the youth registration app on a phone' },
