@@ -34,88 +34,89 @@ const credentialList = (inProgress: boolean) =>
     .map((c) => `• ${c.institution}: ${c.title}`)
     .join('\n')
 
+// Las preguntas se reconocen en inglés y en español; las respuestas van en inglés, como el sitio.
 const rules: { test: RegExp; reply: () => AgentReply }[] = [
   {
-    test: /(disponib|cuando|inicio|empez|sena|aprendiz|contrato|practica)/,
+    test: /(availab|\bwhen\b|start date|can he start|internship|intern\b|apprentic|contract|\bhire|hiring|remote|on-?site|hybrid|disponib|cuando|inicio|empez|aprendiz|practica)/,
     reply: () => ({
-      steps: ['Identifico la pregunta: disponibilidad', 'Consulto el calendario de contratación'],
-      tools: [{ name: 'consultar_agenda', argument: 'contrato SENA', icon: 'search', ms: 900 }],
-      text: 'Sebastian está disponible para un Contrato de Aprendizaje SENA con inicio en enero de 2027, en modalidad remota, híbrida o presencial, desde Cali.',
+      steps: ['Topic found: availability', 'Checking the start date'],
+      tools: [{ name: 'check_calendar', argument: 'internship', icon: 'search', ms: 900 }],
+      text: 'Sebastian is available for an internship (SENA apprenticeship contract, "Contrato de Aprendizaje" in Colombia) starting in January 2027. He can work remote, hybrid or on-site from Cali.',
     }),
   },
   {
-    test: /(aprend|falla|fallo|error|frustr|bloque|hobby|hobbies|tiempo libre|fuera del codigo|deporte|pasatiempo|gym|gimnasio|equipo de trabajo|en equipo|habilidades blandas|soft skill|como es el|como es el)/,
+    test: /(\blearns?\b|fail|mistake|frustrat|stuck|hobb|free time|outside (of )?(work|code)|sport|\bgym\b|teamwork|in a team|soft skill|strength|work style|aprend|falla|fallo|error|bloque|tiempo libre|deporte|pasatiempo|gimnasio|en equipo|habilidades blandas|como es el)/,
     reply: () => ({
-      steps: ['Leo su perfil', 'Resumo cómo aprende y cómo trabaja'],
-      tools: [{ name: 'leer_archivo', argument: 'sobre-mi.md', icon: 'file', ms: 800 }],
-      text: 'Aprende con problemas reales: para SATA se retó a entender desde cero IoT y LoRaWAN, hizo un estudio de mercado y construyó una demo funcional. Cuando algo no funciona, se detiene y descansa; con la cabeza tranquila encuentra la salida. Fuera del código entrena pesas, sale a trotar y apoya como voluntario en eventos y fundaciones para jóvenes. Busca un equipo con más experiencia: cree que en la era de la IA lo que más diferencia a un profesional es cómo trabaja con los demás.',
+      steps: ['Reading his profile', 'Summing up how he learns and works'],
+      tools: [{ name: 'read_file', argument: 'about-me.md', icon: 'file', ms: 800 }],
+      text: 'He learns by solving real problems: for SATA he learned IoT and LoRaWAN from scratch, did market research and built a working demo. When something does not work, he stops and rests; with a clear head he finds the way out. Outside of code he lifts weights, goes running and volunteers at events and foundations for young people. He is looking for a team with more experience: he believes that in the age of AI, what sets a professional apart is how they work with others.',
     }),
   },
   {
-    test: /(quien es|quién es|sobre el|sobre él|estudia|sena|ingles|inglés|english|personal|motiva)/,
+    test: /(who is|who are you|about (him|sebastian)|tell me about (him|sebastian|yourself)|background|english|student|study|studies|motivat|\bsena\b|quien es|sobre el\b|estudia\b|ingles|personal|motiva)/,
     reply: () => ({
-      steps: ['Leo su perfil', 'Resumo formación, motivación e inglés'],
-      tools: [{ name: 'leer_archivo', argument: 'sobre-mi.md', icon: 'file', ms: 800 }],
-      text: 'Sebastian estudia Análisis y Desarrollo de Software en el SENA, en Cali, y está terminando la etapa lectiva. Lo que más lo motiva es resolver problemas reales: como voluntario propuso y construyó la plataforma y los agentes que hoy hacen la mitad de la investigación de un programa juvenil. Tiene inglés C1 (EF SET) y busca su práctica para enero de 2027.',
+      steps: ['Reading his profile', 'Summing up education, motivation and English'],
+      tools: [{ name: 'read_file', argument: 'about-me.md', icon: 'file', ms: 800 }],
+      text: 'Sebastian studies Software Analysis and Development at SENA, in Cali, Colombia, and is finishing the classroom stage. What motivates him most is solving real problems: as a volunteer he proposed and built the platform and the agents that now do half of the research for a youth program. He has C1 English (EF SET) and wants to start his internship in January 2027.',
     }),
   },
   {
-    test: /(proyecto|sata|juventud|forja|botrytis|flor|cali|produccion|portafolio)/,
+    test: /(project|portfolio|sata\b|juventud|youth|forja|botrytis|flower|crop|\bbuilt\b|proyecto|\bflor|produccion|portafolio)/,
     reply: () => ({
-      steps: ['Busco sus proyectos principales', 'Resumo problema, solución e impacto de cada uno'],
-      tools: [{ name: 'buscar_proyectos', argument: 'destacados = 3', icon: 'search', ms: 1100 }],
-      text: 'Sus 3 proyectos principales:\n' + projects.map((p) => `• ${p.title}: ${p.description}`).join('\n'),
+      steps: ['Looking for his main projects', 'Summing up the problem, solution and impact of each one'],
+      tools: [{ name: 'search_projects', argument: 'featured = 3', icon: 'search', ms: 1100 }],
+      text: 'His 3 main projects:\n' + projects.map((p) => `• ${p.title}: ${p.description}`).join('\n'),
     }),
   },
   {
-    test: /(stack|tecnolog|herramient|react|typescript|node|cloud|azure|foundry|backend|frontend)/,
+    test: /(stack|techno|tecnolog|\btools?\b|skills?\b|herramient|react|typescript|javascript|node|cloud|azure|foundry|back-?end|front-?end|database)/,
     reply: () => ({
-      steps: ['Leo el stack técnico', 'Agrupo por frontend, agentes y cloud'],
-      tools: [{ name: 'leer_archivo', argument: 'stack.json', icon: 'file', ms: 800 }],
+      steps: ['Reading his tech stack', 'Grouping it by frontend, agents and cloud'],
+      tools: [{ name: 'read_file', argument: 'stack.json', icon: 'file', ms: 800 }],
       text: stack.map((g) => `• ${g.title}: ${g.tools.map((t) => t.label).join(', ')}`).join('\n'),
     }),
   },
   {
-    test: /(agente|\bia\b|\bai\b|llm|whatsapp|telegram|meta|instagram|bot)/,
+    test: /(agent|\bia\b|\bai\b|llm|whatsapp|telegram|\bmeta\b|instagram|\bbots?\b|chatbot)/,
     reply: () => ({
-      steps: ['Reviso experiencia en agentes de IA', 'Verifico integraciones omnicanal'],
+      steps: ['Checking his experience with AI agents', 'Checking omnichannel integrations'],
       tools: [
-        { name: 'buscar_proyectos', argument: 'tag = agentes', icon: 'search', ms: 900 },
-        { name: 'leer_archivo', argument: 'integraciones.md', icon: 'file', ms: 700 },
+        { name: 'search_projects', argument: 'tag = agents', icon: 'search', ms: 900 },
+        { name: 'read_file', argument: 'integrations.md', icon: 'file', ms: 700 },
       ],
-      text: 'Construye agentes de IA que resuelven problemas reales: agentes que analizan datos públicos (DANE, ICETEX) cada semana para un programa juvenil en Cali, un asistente con Gemini para SATA, su aplicación de alertas para cultivos, y agentes de venta para WhatsApp, Instagram y Facebook construidos con Forja, el framework de la comunidad Horizontes IA (forjabots.com).',
+      text: 'He builds AI agents that solve real problems: agents that analyze public data (DANE, ICETEX) every week for a youth program in Cali, a Gemini assistant for SATA, his crop alert app, and sales agents for WhatsApp, Instagram and Facebook built with Forja, the framework by the Horizontes IA community (forjabots.com).',
     }),
   },
   {
-    test: /(credencial|certific|estudi|formacion|universidad|curso)/,
+    test: /(credential|certific|course|degree|education|universit|credencial|estudi|formacion|universidad|curso)/,
     reply: () => ({
-      steps: ['Consulto credenciales verificables', 'Ordeno por institución'],
-      tools: [{ name: 'verificar_credenciales', argument: `${credentials.length} registros`, icon: 'search', ms: 1000 }],
-      text: `Credenciales obtenidas:\n${credentialList(false)}\nEn curso:\n${credentialList(true)}`,
+      steps: ['Looking up credentials', 'Sorting them by institution'],
+      tools: [{ name: 'check_credentials', argument: `${credentials.length} records`, icon: 'search', ms: 1000 }],
+      text: `Earned:\n${credentialList(false)}\nIn progress:\n${credentialList(true)}`,
     }),
   },
   {
-    test: /(contact|correo|email|mail|entrevista|agenda|reunion|llamada)/,
+    test: /(contact|e-?mail|\breach\b|interview|schedule|meeting|\bcall\b|correo|entrevista|agenda|reunion|llamada)/,
     reply: () => ({
-      steps: ['Preparo los datos de contacto'],
-      tools: [{ name: 'obtener_contacto', argument: 'canal preferido', icon: 'terminal', ms: 600 }],
-      text: `Puedes escribirle a ${site.email} o usar el botón “Agendar entrevista” al final de la página.`,
+      steps: ['Getting the contact details'],
+      tools: [{ name: 'get_contact', argument: 'preferred channel', icon: 'terminal', ms: 600 }],
+      text: `You can write to ${site.email} or use the “Schedule an interview” button at the bottom of the page.`,
     }),
   },
   {
-    test: /(github|linkedin|cv|hoja de vida|curriculum)/,
+    test: /(github|linkedin|\bcv\b|resume|hoja de vida|curriculum)/,
     reply: () => ({
-      steps: ['Busco perfiles públicos'],
-      tools: [{ name: 'obtener_enlaces', argument: 'github, linkedin', icon: 'terminal', ms: 600 }],
-      text: `GitHub: ${site.github}\nLinkedIn: ${site.linkedin}\nEl CV en PDF está en el menú superior.`,
+      steps: ['Looking for public profiles'],
+      tools: [{ name: 'get_links', argument: 'github, linkedin', icon: 'terminal', ms: 600 }],
+      text: `GitHub: ${site.github}\nLinkedIn: ${site.linkedin}\nThe PDF résumé is in the top menu.`,
     }),
   },
   {
-    test: /(hola|buenas|hey|saludos)/,
+    test: /(\bhi\b|hello|\bhey\b|good (morning|afternoon|evening)|hola|buenas|saludos)/,
     reply: () => ({
-      steps: ['Saludo y ofrezco temas'],
+      steps: ['Saying hello and offering topics'],
       tools: [],
-      text: `¡Hola! Soy el agente de ${site.name}. Puedo contarte sobre sus proyectos, stack, credenciales o disponibilidad. ¿Qué te interesa?`,
+      text: `Hi! I'm ${site.name}'s agent. I can tell you about his projects, stack, credentials or availability. What would you like to know?`,
     }),
   },
 ]
@@ -125,16 +126,11 @@ export function answer(question: string): AgentReply {
   const hit = rules.find((r) => r.test.test(q))
   return (
     hit?.reply() ?? {
-      steps: ['No encuentro un tema exacto', 'Sugiero los temas disponibles'],
+      steps: ['No exact topic found', 'Suggesting the available topics'],
       tools: [],
-      text: `Buena pregunta. Puedo hablarte de proyectos, stack técnico, credenciales o disponibilidad. Para algo más específico, escríbele directamente a ${site.email}.`,
+      text: `Good question. I can talk about his projects, tech stack, credentials or availability. For anything more specific, write to him at ${site.email}.`,
     }
   )
 }
 
-export const suggestions = [
-  '¿Quién es Sebastian?',
-  '¿Cuáles son sus proyectos principales?',
-  '¿Cuál es su stack?',
-  '¿Cómo lo contacto?',
-]
+export const suggestions = ['Who is Sebastian?', 'What are his main projects?', "What's his tech stack?", 'How can I contact him?']

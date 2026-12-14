@@ -25,23 +25,23 @@ type Message =
 const greeting: Message = {
   id: 0,
   role: 'agent',
-  text: `Hola, soy el agente IA de ${site.name}. Pregúntame por sus proyectos, stack técnico o disponibilidad para el Contrato de Aprendizaje SENA. Escribe @ para elegir un tema o / para un atajo.`,
+  text: `Hi, I'm ${site.name}'s AI agent. Ask me about his projects, tech stack or availability for an internship. Type @ to pick a topic or / for a shortcut.`,
 }
 
 const icon = (Icon: typeof Layers) => <Icon className="size-4" strokeWidth={1.75} />
 
 const sources: PromptBarSource[] = [
-  { key: 'proyectos', name: 'Proyectos', description: 'SATA, Agentes IA, Portal Juvenil', icon: icon(FolderGit2) },
-  { key: 'stack', name: 'Stack', description: 'Frontend, agentes y cloud', icon: icon(Layers) },
-  { key: 'credenciales', name: 'Credenciales', description: 'Microsoft, Javeriana, Helsinki…', icon: icon(BadgeCheck) },
-  { key: 'disponibilidad', name: 'Disponibilidad', description: 'Contrato SENA · Ene 2027', icon: icon(CalendarClock) },
+  { key: 'projects', name: 'Projects', description: 'SATA, Juventudes Cali, Forja', icon: icon(FolderGit2) },
+  { key: 'stack', name: 'Stack', description: 'Frontend, agents and cloud', icon: icon(Layers) },
+  { key: 'credentials', name: 'Credentials', description: 'Microsoft, Javeriana, Helsinki…', icon: icon(BadgeCheck) },
+  { key: 'availability', name: 'Availability', description: 'Internship · Jan 2027', icon: icon(CalendarClock) },
 ]
 
 const commands: PromptBarCommand[] = [
-  { key: 'proyectos', name: '/proyectos', description: 'Proyectos principales' },
-  { key: 'stack', name: '/stack', description: 'Tecnologías que domina' },
-  { key: 'disponibilidad', name: '/disponibilidad', description: 'Fecha de inicio y modalidad' },
-  { key: 'contacto', name: '/contacto', description: 'Correo y entrevista' },
+  { key: 'projects', name: '/projects', description: 'Main projects' },
+  { key: 'stack', name: '/stack', description: 'Technologies he works with' },
+  { key: 'availability', name: '/availability', description: 'Start date and work mode' },
+  { key: 'contact', name: '/contact', description: 'Email and interview' },
 ]
 
 export function AgentChatSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -88,17 +88,17 @@ export function AgentChatSheet({ open, onOpenChange }: { open: boolean; onOpenCh
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="w-full gap-0 border-l border-white/10 bg-[#070a0d]/95 p-0 text-white backdrop-blur-2xl sm:max-w-md"
+        className="gap-0 border-l border-white/10 bg-[#070a0d] p-0 text-white data-[side=right]:w-full data-[side=right]:sm:max-w-md fine:bg-[#070a0d]/95 fine:backdrop-blur-2xl"
       >
         <SheetHeader className="gap-1.5 px-6 pt-6 pb-5">
           <div className="flex items-center gap-2.5">
-            <span className="glow-border relative grid size-9 place-items-center rounded-full bg-white/5">
+            <span className="glow-border relative grid size-9 shrink-0 place-items-center rounded-full bg-white/5">
               <Sparkles className="size-4 text-cyan-300" strokeWidth={1.75} />
             </span>
             <div>
-              <SheetTitle className="text-[15px] font-medium text-white">Agente IA de Sebastian</SheetTitle>
+              <SheetTitle className="text-[15px] font-medium text-white">Sebastian's AI agent</SheetTitle>
               <SheetDescription className="flex items-center gap-1.5 text-[12px] text-white/50">
-                <span className="size-1.5 rounded-full bg-cyan-400" /> En línea · usa herramientas en vivo
+                <span className="size-1.5 rounded-full bg-cyan-400" /> Online · answers about my profile
               </SheetDescription>
             </div>
             <Badge className="mr-8 ml-auto rounded-full bg-cyan-glow/90 px-2 text-[10px] font-semibold text-white">
@@ -123,8 +123,8 @@ export function AgentChatSheet({ open, onOpenChange }: { open: boolean; onOpenCh
                     <ThoughtLine
                       working={m.trace.working}
                       steps={m.trace.steps}
-                      label="Pensando…"
-                      doneLabel="Pensó durante"
+                      label="Thinking…"
+                      doneLabel="Thought for"
                       fontSize={13}
                       color="rgba(255,255,255,0.6)"
                       glyphColor="#22D3EE"
@@ -184,7 +184,7 @@ export function AgentChatSheet({ open, onOpenChange }: { open: boolean; onOpenCh
 
         <div className="border-t border-white/10 p-4">
           <PromptBar
-            placeholder="Pregúntale algo al agente…"
+            placeholder="Ask the agent something…"
             sources={sources}
             commands={commands}
             models={[]}

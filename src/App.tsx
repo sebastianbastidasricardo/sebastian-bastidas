@@ -1,14 +1,19 @@
+import { useEffect } from 'react'
+
 import { Depth3D } from '@/components/motion/Depth3D'
 import { Navbar } from '@/components/layout/Navbar'
-import Noise from '@/components/reactbits/Noise'
 import { About } from '@/components/sections/About'
 import { Closing } from '@/components/sections/Closing'
 import { Credentials } from '@/components/sections/Credentials'
 import { Hero } from '@/components/sections/Hero'
 import { Projects } from '@/components/sections/Projects'
 import { Stack } from '@/components/sections/Stack'
+import { useFx } from '@/hooks/use-fx'
+import { trackLiveSections } from '@/lib/in-view'
 
 export default function App() {
+  const fx = useFx()
+  useEffect(trackLiveSections, [])
   return (
     <>
       <Navbar />
@@ -33,8 +38,8 @@ export default function App() {
       <Depth3D exit={false}>
         <Closing />
       </Depth3D>
-      {/* Grano de película editorial, estático: textura sin ruido en movimiento sobre texto y tarjetas */}
-      <Noise fixed opacity={0.028} size={1} fps={0} blendMode="overlay" contrast={0.5} zIndex={60} />
+      {/* Escritorio: grano de película muy tenue y quieto. En celular va solo sobre las luces (DiagonalBeams). */}
+      {fx && <fx.Noise fixed opacity={0.022} size={1} fps={0} blendMode="overlay" contrast={0.5} zIndex={60} />}
     </>
   )
 }

@@ -1,17 +1,13 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
-import { lazy, Suspense, useRef, useState, type CSSProperties } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { DiagonalBeams } from '@/components/backgrounds/DiagonalBeams'
-import { Portrait } from '@/components/brand/Portrait'
+import { Portrait, PORTRAIT_SIZES } from '@/components/brand/Portrait'
 import { ToolIcon, brandColor } from '@/components/brand/ToolIcon'
 import { GlowCta } from '@/components/cards/GlowCta'
-import BlurText from '@/components/reactbits/BlurText'
-import ShinyText from '@/components/reactbits/ShinyText'
-import VariableProximity from '@/components/reactbits/VariableProximity'
-import { Badge } from '@/components/ui/badge'
-import { Separator } from '@/components/ui/separator'
+import { WordsIn } from '@/components/motion/WordsIn'
 import { site, type ToolIcon as ToolIconId } from '@/data/site'
+import { useFx } from '@/hooks/use-fx'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { usePortraitParallax } from '@/hooks/use-portrait-parallax'
 import { cn } from '@/lib/utils'
@@ -68,21 +64,21 @@ function HeroActions({
   return (
     <div className={cn('flex flex-wrap items-center', className)}>
       <GlowCta onClick={onChat} onPointerEnter={onWarm} onFocus={onWarm}>
-        Hablar con mi Agente IA
+        Talk to my AI agent
         <ArrowUpRight
           className="size-[18px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           strokeWidth={1.75}
         />
-        <Badge className="absolute -top-3 -right-3 size-7 rounded-full border-2 border-ink bg-cyan-glow p-0 text-[11px] font-semibold text-white shadow-[0_0_14px_rgba(8,145,178,0.8)]">
+        <span className="absolute -top-3 -right-3 grid size-7 place-items-center rounded-full border-2 border-ink bg-[#0e7490] p-0 text-[11px] font-semibold text-white shadow-[0_0_14px_rgba(8,145,178,0.8)]">
           AI
-        </Badge>
+        </span>
       </GlowCta>
 
       <a
-        href="#proyectos"
+        href="#projects"
         className="group inline-flex items-center gap-2 border-b border-white/30 pb-1 text-[17px] text-white/80 transition-colors hover:border-white hover:text-white"
       >
-        Ver Proyectos
+        View projects
         <ArrowDown className="size-[18px] transition-transform group-hover:translate-y-0.5" strokeWidth={1.75} />
       </a>
     </div>
@@ -98,16 +94,25 @@ export function Hero() {
     setChatOpen(true)
   }
   const warmChat = () => setChatReady(true)
-  const [shine, setShine] = useState(false)
-  const desktop = useMediaQuery('(min-width: 1024px) and (pointer: fine)')
-  const parallax = usePortraitParallax(desktop)
-  const reduced = useReducedMotion()
+  const fx = useFx()
+  const desktop = useMediaQuery('(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+  const parallaxRef = usePortraitParallax(desktop)
   const sectionRef = useRef<HTMLElement>(null)
   // tras la entrada, el título pasa a ser interactivo (solo con mouse)
-  const live = desktop && shine && !reduced
+  const [settled, setSettled] = useState(false)
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSettled(true), 1600)
+    return () => window.clearTimeout(timer)
+  }, [])
+  // Con la página ya quieta se adelanta el archivo del chat: al tocar el botón abre al instante
+  useEffect(() => {
+    const timer = window.setTimeout(() => void import('@/components/agent/AgentChatSheet'), 5000)
+    return () => window.clearTimeout(timer)
+  }, [])
+  const Live = desktop && settled && fx ? fx.VariableProximity : null
 
   return (
-    <section ref={sectionRef} id="inicio" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
+    <section ref={sectionRef} id="home" data-live="" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
       {/* Ámbar arriba y cian abajo, como la luz del retrato (pelo cálido, fondo frío) */}
       <DiagonalBeams flip mouseInfluence={0.55} />
 
@@ -123,22 +128,22 @@ export function Hero() {
         className="pointer-events-none absolute inset-y-0 right-[max(0px,calc((100vw-1272px)/2-300px))] hidden w-[52%] max-w-[760px] items-end lg:flex"
         aria-hidden="true"
       >
-        <motion.div style={parallax} className="relative h-[min(92svh,860px)] w-full will-change-transform">
+        <div ref={parallaxRef} className="relative h-[min(92svh,860px)] w-full will-change-transform">
           {/* Contorno de luz: la luz cian de atrás roza el hombro derecho (separa la figura del fondo) */}
           <Portrait
             alt=""
-            sizes="(min-width: 1024px) 52vw, 100vw"
+            sizes={PORTRAIT_SIZES}
             className={cn(portraitLayer, 'brightness-0 drop-shadow-[7px_-3px_18px_rgba(34,211,238,0.55)] [mask-image:radial-gradient(ellipse_55%_50%_at_88%_78%,#000_35%,transparent_100%)]')}
           />
           {/* Silueta opaca: el cuerpo tapa los haces de luz, como en la realidad */}
           <Portrait
             alt=""
-            sizes="(min-width: 1024px) 52vw, 100vw"
+            sizes={PORTRAIT_SIZES}
             className={cn(portraitLayer, 'brightness-0 opacity-90', sideFade)}
           />
           <Portrait
             alt=""
-            sizes="(min-width: 1024px) 52vw, 100vw"
+            sizes={PORTRAIT_SIZES}
             className={cn(
               portraitLayer,
               '[mask-image:linear-gradient(to_bottom,#000_68%,transparent_99%),linear-gradient(to_right,transparent,#000_18%,#000_86%,transparent)] [mask-composite:intersect] [-webkit-mask-composite:source-in]',
@@ -150,10 +155,10 @@ export function Hero() {
           </div>
           {/* El hombro cortado por el borde de la foto se pierde en la sombra */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_32%_42%_at_100%_100%,#040608_30%,rgba(4,6,8,0.6)_60%,transparent_100%)]" />
-        </motion.div>
+        </div>
       </div>
 
-      <div className="shell relative flex flex-col pt-[92px] lg:min-h-[100svh] lg:justify-center lg:pt-24 lg:pb-16">
+      <div className="shell relative flex flex-col pt-[88px] lg:min-h-[100svh] lg:justify-center lg:pt-24 lg:pb-16">
         <div className="relative z-10 max-w-[860px] pl-0 lg:pl-[52px] min-[1760px]:max-w-none">
           <h1 className="sr-only">
             {site.name} — Full Stack Developer &amp; AI Agents
@@ -168,50 +173,33 @@ export function Hero() {
               <span className="h-px w-7 bg-amber-glow shadow-[0_0_8px_rgba(245,158,11,0.8)] transition-[width] duration-500 ease-out lg:w-10 lg:group-hover/name:w-16" aria-hidden="true" />
               <span>
                 {site.name}
-                <span className="text-white/45"> · Cali<span className="hidden sm:inline">, Colombia</span></span>
+                <span className="text-white/45 max-[350px]:hidden"> · Cali<span className="hidden sm:inline">, Colombia</span></span>
               </span>
             </div>
-            {live ? (
-              <VariableProximity label="Full Stack" containerRef={sectionRef} {...proximity} className="block text-[clamp(2.6rem,12.4vw,3.6rem)] leading-[0.98] font-bold tracking-[-0.045em] text-white lg:text-[clamp(3rem,5.7vw,5.6rem)] min-[1760px]:text-[min(4vw,5.6rem)] min-[1760px]:leading-[1.02]" />
+            {Live ? (
+              <Live label="Full Stack" containerRef={sectionRef} {...proximity} className="block text-[clamp(2.6rem,12.4vw,3.6rem)] leading-[0.98] font-bold tracking-[-0.045em] text-white lg:text-[clamp(3rem,5.7vw,5.6rem)] min-[1760px]:text-[min(4vw,5.6rem)] min-[1760px]:leading-[1.02]" />
             ) : (
-              <BlurText text="Full Stack" trigger="load" delay={110} className="text-[clamp(2.6rem,12.4vw,3.6rem)] leading-[0.98] font-bold tracking-[-0.045em] text-white lg:text-[clamp(3rem,5.7vw,5.6rem)] min-[1760px]:text-[min(4vw,5.6rem)] min-[1760px]:leading-[1.02]" />
+              <WordsIn text="Full Stack" className="text-[clamp(2.6rem,12.4vw,3.6rem)] leading-[0.98] font-bold tracking-[-0.045em] text-white lg:text-[clamp(3rem,5.7vw,5.6rem)] min-[1760px]:text-[min(4vw,5.6rem)] min-[1760px]:leading-[1.02]" />
             )}
             <div className="flex flex-wrap items-baseline gap-x-[0.24em] text-[clamp(2.6rem,12.4vw,3.6rem)] leading-[1.02] lg:text-[clamp(3rem,5.7vw,5.6rem)] min-[1760px]:text-[min(4vw,5.6rem)] min-[1760px]:contents">
-              {live ? (
-                <VariableProximity label="Developer" containerRef={sectionRef} {...proximity} className="font-bold tracking-[-0.045em] text-white" />
+              {Live ? (
+                <Live label="Developer" containerRef={sectionRef} {...proximity} className="font-bold tracking-[-0.045em] text-white" />
               ) : (
-                <BlurText text="Developer" trigger="load" delay={110} className="font-bold tracking-[-0.045em] text-white" />
+                <WordsIn text="Developer" delay={0.12} className="font-bold tracking-[-0.045em] text-white" />
               )}
-              {/* Entra con desenfoque; después un reflejo cálido lo recorre cada ~7 s */}
-              {shine ? (
-                <ShinyText
-                  text="& AI Agents"
-                  color="#FFFFFF"
-                  shineColor="#FBD38D"
-                  speed={2.6}
-                  delay={7}
-                  shineWidth={34}
-                  glow={0.2}
-                  className="font-serif font-normal tracking-[-0.01em] [font-size:1.08em] lg:basis-full"
-                />
-              ) : (
-                <BlurText
-                  text="& AI Agents"
-                  trigger="load"
-                  delay={260}
-                  onAnimationComplete={() => setShine(true)}
-                  className="font-serif font-normal tracking-[-0.01em] text-white [font-size:1.08em] lg:basis-full"
-                />
-              )}
+              {/* Un reflejo cálido lo recorre cada ~10 s */}
+              <span className="word block font-serif font-normal tracking-[-0.01em] text-white [font-size:1.08em] lg:basis-full" style={{ '--d': '0.26s' } as CSSProperties}>
+                <span className="shine inline-block">&amp; AI Agents</span>
+              </span>
             </div>
           </div>
 
-          <Separator className="mt-5 max-w-[790px] bg-white/20 lg:mt-6 min-[1760px]:max-w-[calc(min(4vw,5.6rem)*10)]" />
+          <div className="mt-5 h-px max-w-[790px] bg-white/20 lg:mt-6 min-[1760px]:max-w-[calc(min(4vw,5.6rem)*10)]" />
 
           {/* Palabras clave del stack: estáticas, en tono de ficha técnica */}
           <ul
-            aria-label="Tecnologías principales"
-            className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-[12px] font-medium tracking-[0.14em] text-white/65 uppercase lg:mt-6 lg:max-w-[min(790px,calc(100vw-640px))] lg:gap-x-6 lg:text-[13px]"
+            aria-label="Main technologies"
+            className="mt-4 flex items-center justify-between gap-x-2 text-[clamp(11px,3.35vw,14px)] font-medium text-white/75 sm:justify-start sm:gap-x-6 lg:mt-6 lg:flex-wrap lg:gap-y-3 lg:tracking-[0.14em] lg:text-white/65 lg:uppercase lg:max-w-[min(790px,calc(100vw-640px))] lg:gap-x-6 lg:text-[13px]"
           >
             {tech.map((t) => (
               <li
@@ -219,7 +207,7 @@ export function Hero() {
                 style={{ '--brand': techColor[t.icon] } as CSSProperties}
                 className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-[var(--brand)]"
               >
-                <ToolIcon icon={t.icon} mono className="size-[18px] lg:size-5" />
+                <ToolIcon icon={t.icon} mono className="hidden size-5 sm:block" />
                 {t.label}
               </li>
             ))}
@@ -229,17 +217,17 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Móvil/tablet: retrato abajo, con los CTA sobre la sombra del buzo (zona del pulgar) */}
-      <div className="relative -mt-6 flex min-h-[250px] flex-1 [@media(min-height:720px)]:min-h-[340px] flex-col justify-end lg:hidden">
-        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,#000_8%)]">
-          {/* Caja cuadrada = mismo recuadro que la foto, para que la sombra calce con la silueta */}
-          <div className="absolute bottom-0 left-1/2 aspect-square h-full max-h-[540px] -translate-x-1/2 [mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)] sm:max-h-[680px]">
+      {/* Móvil/tablet: la cara queda entera entre las tecnologías y los botones en cualquier alto de pantalla.
+          El mentón está al 71% de la foto: se ancla justo encima de los botones y el buzo sigue por detrás. */}
+      <div className="relative mt-3 flex min-h-[310px] flex-1 flex-col lg:hidden">
+        <div className="relative min-h-0 flex-1">
+          <div className="absolute bottom-0 left-1/2 aspect-square h-[141%] max-h-[560px] -translate-x-1/2 translate-y-[29%] [mask-image:linear-gradient(to_bottom,#000_76%,transparent_95%),linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)] [mask-composite:intersect] [-webkit-mask-composite:source-in] sm:max-h-[720px]">
             <Portrait
-              alt={`Retrato de ${site.fullName}`}
-              sizes="(min-width: 640px) 540px, 130vw"
+              alt={`Portrait of ${site.fullName}`}
+              sizes={PORTRAIT_SIZES}
               className="relative h-full w-full object-contain object-bottom"
             />
-            <div className="portrait-shadow absolute inset-0 bg-[linear-gradient(to_top,#040608_0%,rgba(4,6,8,0.95)_16%,rgba(4,6,8,0.7)_28%,rgba(4,6,8,0.25)_40%,transparent_52%)]" />
+            <div className="portrait-shadow absolute inset-0 bg-[linear-gradient(to_top,#040608_0%,rgba(4,6,8,0.92)_12%,rgba(4,6,8,0.6)_22%,rgba(4,6,8,0.2)_31%,transparent_38%)]" />
             <div className={shadowLeft} />
           </div>
         </div>
@@ -247,7 +235,7 @@ export function Hero() {
         <HeroActions
           onChat={openChat}
           onWarm={warmChat}
-          className="shell relative z-10 flex-col items-stretch gap-5 pb-8 sm:items-center [&>a]:self-center [&>div]:w-full sm:[&>div]:w-auto [&_button]:w-full sm:[&_button]:w-auto"
+          className="shell relative z-10 flex-col items-stretch gap-4 pt-2 pb-7 sm:items-center [&>a]:self-center [&>div]:w-full sm:[&>div]:w-auto [&_button]:w-full sm:[&_button]:w-auto"
         />
       </div>
 

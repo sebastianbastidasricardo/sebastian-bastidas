@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-import SpotlightCard from '@/components/reactbits/SpotlightCard'
-import TiltedCard from '@/components/reactbits/TiltedCard'
+import { useFx } from '@/hooks/use-fx'
+import { useMediaQuery } from '@/hooks/use-media-query'
 import { cn } from '@/lib/utils'
 
 type Glow = 'cyan' | 'amber' | 'both'
@@ -14,12 +14,13 @@ const glowShadow: Record<Glow, string> = {
 
 /**
  * Tarjeta blanca alabastro que levita sobre el fondo oscuro.
- * TiltedCard (relieve 3D) + SpotlightCard (brillo bajo el cursor) de ReactBits.
+ * Escritorio: TiltedCard (relieve 3D) + SpotlightCard (brillo bajo el cursor) de ReactBits. Celular: tarjeta quieta.
  * `featured` añade el doble contorno luminoso cian/ámbar de la tarjeta central.
  */
 export function FloatingCard({
   children,
-  height,
+  height: tall,
+  compactHeight = tall,
   glow,
   featured = false,
   className,
@@ -27,11 +28,17 @@ export function FloatingCard({
 }: {
   children: ReactNode
   height: number
+  /** Alto por debajo de 1024px. */
+  compactHeight?: number
   glow: Glow
   featured?: boolean
   className?: string
   bodyClassName?: string
 }) {
+  const fx = useFx()
+  const compact = useMediaQuery('(max-width: 1023px)')
+  const height = compact ? compactHeight : tall
+  const surface = featured ? 'linear-gradient(135deg, #ececee 0%, #ffffff 42%, #e4e4e7 100%)' : undefined
   return (
     <div className={cn('relative', featured && 'lg:-translate-y-2 lg:scale-[1.03]', className)}>
       {/* luz ambiental proyectada por la tarjeta */}
@@ -45,41 +52,48 @@ export function FloatingCard({
       )}
 
       <div className={cn(featured && 'lg:-rotate-[3deg]')}>
-        <TiltedCard
-          containerWidth="100%"
-          containerHeight={height}
-          imageWidth="100%"
-          imageHeight={height}
-          radius={16}
-          rotateAmplitude={7}
-          scaleOnHover={1.03}
-          glare={0.22}
-          shadow={0.35}
-          flipOnClick={false}
-          showTooltip={false}
-          gyroscope={false}
-          intro={false}
-          style={{ '--tc-rim-color': 'rgba(9,9,11,0.06)' } as CSSProperties}
-        >
-          <SpotlightCard
-            theme="light"
-            spotlightColor="rgba(8,145,178,0.22)"
-            spotlightSize={340}
-            borderGlow={0.6}
-            className={cn('h-full rounded-2xl text-carbon', bodyClassName)}
-            style={
-              {
-                '--spotlight-card-surface': '#FAFAFA',
-                '--spotlight-card-shadow': 'none',
-                backgroundImage: featured
-                  ? 'linear-gradient(135deg, #ececee 0%, #ffffff 42%, #e4e4e7 100%)'
-                  : undefined,
-              } as CSSProperties
-            }
+        {fx ? (
+          <fx.TiltedCard
+            containerWidth="100%"
+            containerHeight={height}
+            imageWidth="100%"
+            imageHeight={height}
+            radius={16}
+            rotateAmplitude={7}
+            scaleOnHover={1.03}
+            glare={0.22}
+            shadow={0.35}
+            flipOnClick={false}
+            showTooltip={false}
+            gyroscope={false}
+            intro={false}
+            style={{ '--tc-rim-color': 'rgba(9,9,11,0.06)' } as CSSProperties}
+          >
+            <fx.SpotlightCard
+              theme="light"
+              spotlightColor="rgba(8,145,178,0.22)"
+              spotlightSize={340}
+              borderGlow={0.6}
+              className={cn('h-full rounded-2xl text-carbon', bodyClassName)}
+              style={
+                {
+                  '--spotlight-card-surface': '#FAFAFA',
+                  '--spotlight-card-shadow': 'none',
+                  backgroundImage: surface,
+                } as CSSProperties
+              }
+            >
+              {children}
+            </fx.SpotlightCard>
+          </fx.TiltedCard>
+        ) : (
+          <div
+            className={cn('relative h-(--h-compact) overflow-hidden rounded-2xl bg-alabaster text-carbon lg:h-(--h)', bodyClassName)}
+            style={{ '--h': `${tall}px`, '--h-compact': `${compactHeight}px`, backgroundImage: surface } as CSSProperties}
           >
             {children}
-          </SpotlightCard>
-        </TiltedCard>
+          </div>
+        )}
       </div>
     </div>
   )

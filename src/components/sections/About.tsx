@@ -1,126 +1,103 @@
 import { ArrowDown, ArrowUpRight, Hammer, Handshake, Sprout, UsersRound, type LucideIcon } from 'lucide-react'
-import { motion, useInView, useReducedMotion, type Variants } from 'motion/react'
-import { useRef, type CSSProperties } from 'react'
-import { site } from '@/data/site'
+import { useEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 
+import { GlowPill } from '@/components/cards/GlowCta'
 import { Reveal } from '@/components/motion/Reveal'
-import CursorGrid from '@/components/reactbits/CursorGrid'
-import SpotlightCard from '@/components/reactbits/SpotlightCard'
-import StarBorder from '@/components/reactbits/StarBorder'
-import { useMediaQuery } from '@/hooks/use-media-query'
+import { site } from '@/data/site'
+import { useFx } from '@/hooks/use-fx'
+import { revealOnce } from '@/lib/in-view'
 import { cn } from '@/lib/utils'
 
 type Milestone = { when: string; title: string; body: string; icon: LucideIcon; project?: string }
 
 /** La trayectoria en cuatro hitos; cada proyecto lleva a su tarjeta y el último invita a hablar. */
 const milestones: Milestone[] = [
-  { when: '2025 – 2026', title: 'SATA', body: 'Aprendí IoT y LoRaWAN para alertar el riesgo de botrytis.', icon: Sprout, project: 'sata' },
-  { when: '2026', title: 'Juventudes Cali', body: 'Mis agentes hacen el 50% de la investigación del equipo.', icon: UsersRound, project: 'juventudes' },
-  { when: '2026', title: 'Agentes con Forja', body: 'Venden por WhatsApp, Instagram y Facebook.', icon: Hammer, project: 'forja' },
-  { when: 'Ene 2027', title: '¿Tu equipo?', body: 'Busco mi práctica para crecer junto a gente con más experiencia.', icon: Handshake },
+  { when: '2025 – 2026', title: 'SATA', body: 'I learned IoT and LoRaWAN to warn growers about botrytis risk.', icon: Sprout, project: 'sata' },
+  { when: '2026', title: 'Juventudes Cali', body: "My agents do 50% of the team's research.", icon: UsersRound, project: 'juventudes' },
+  { when: '2026', title: 'AI Agents with Forja', body: 'They sell on WhatsApp, Instagram and Facebook.', icon: Hammer, project: 'forja' },
+  { when: 'Jan 2027', title: 'Your team?', body: 'I want an internship where I can grow with experienced people.', icon: Handshake },
 ]
 
-const workStyle = ['Scrum', 'Git', 'Code review', 'Inglés C1']
+const ENGLISH = 'English C1'
+const workStyle = ['Scrum', 'Git', 'Code review', ENGLISH]
 
 const AMBER = '#F59E0B'
 const CYAN = '#22D3EE'
 
 // Escritorio: cada tramo tarda SEG s en trazarse y el nodo siguiente se enciende al llegar
 const SEG = 0.55
-// Pulso de luz que recorre la línea en bucle (como un dato entre sistemas)
-const CYCLE = 8
-const TRAVEL = 1.1
-const HOP = 1.5
-const LOOP_START = 2.4
 
-const nodeVariants: Variants = {
-  off: { borderColor: 'rgba(255,255,255,0.14)', color: 'rgba(255,255,255,0.4)', boxShadow: '0 0 0 0 rgba(0,0,0,0)' },
-  on: (c: { delay: number; color: string }) => ({
-    borderColor: c.color,
-    color: c.color,
-    boxShadow: `0 0 22px -4px ${c.color}`,
-    transition: { duration: 0.5, delay: c.delay },
-  }),
-}
-const textVariants: Variants = {
-  off: { opacity: 0.3, y: 8 },
-  on: (c: { delay: number }) => ({ opacity: 1, y: 0, transition: { duration: 0.6, delay: c.delay, ease: [0.22, 1, 0.36, 1] } }),
+/** Lleva a la tarjeta del proyecto (escritorio) o a la sección (celular, donde las tarjetas se apilan). */
+function goTo(e: MouseEvent, id: string) {
+  e.preventDefault()
+  const card = window.matchMedia('(min-width: 768px)').matches ? document.getElementById(`project-${id}`) : null
+  const target = card ?? document.getElementById(id === 'contact' ? id : 'projects')
+  target?.scrollIntoView({ block: card ? 'center' : 'start' })
 }
 
-function goTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-}
-
-/** Tramo de línea entre un nodo y el siguiente: se traza, deja un rastro y (escritorio) lleva el pulso. */
-function Segment({ i, desktop, loop, reduced }: { i: number; desktop: boolean; loop: boolean; reduced: boolean }) {
+/** Tramo de línea entre un nodo y el siguiente: se traza y (escritorio) lleva un pulso de luz en bucle. */
+function Segment({ i }: { i: number }) {
   const toNext = i === milestones.length - 2
-  const fill = toNext ? `linear-gradient(${desktop ? 'to right' : 'to bottom'}, ${AMBER}, ${CYAN})` : AMBER
-  const axis = desktop ? 'width' : 'height'
+  const glow = toNext ? CYAN : AMBER
   return (
     <span
       aria-hidden="true"
-      className={cn(
-        'absolute bg-white/10',
-        desktop ? 'top-[21.5px] left-[52px] h-px w-[calc(100%-20px)]' : 'top-[52px] left-[21.5px] h-[calc(100%-32px)] w-px',
-      )}
+      className="absolute top-[52px] left-[21.5px] h-[calc(100%-32px)] w-px bg-white/10 lg:top-[21.5px] lg:left-[52px] lg:h-px lg:w-[calc(100%-20px)]"
     >
-      <motion.span
-        className="absolute top-0 left-0 block"
-        style={{ background: fill, [desktop ? 'height' : 'width']: '1px' }}
-        initial={reduced ? false : { [axis]: '0%' }}
-        whileInView={{ [axis]: '100%' }}
-        viewport={{ once: true, amount: desktop ? 0 : 1, margin: desktop ? '0px' : '0px 0px -12% 0px' }}
-        transition={{ duration: desktop ? SEG : 0.7, delay: desktop ? 0.2 + i * SEG : 0, ease: 'easeInOut' }}
+      <span
+        className={cn(
+          'step-line absolute inset-0 bg-amber-glow',
+          toNext && 'bg-transparent bg-linear-to-b from-amber-glow to-cyan-400 lg:bg-linear-to-r',
+        )}
       />
-      {loop && (
-        <motion.span
-          className="absolute -top-[2px] h-[5px] w-14 rounded-full"
+      <span className="step-pulse absolute inset-0 hidden fine:lg:block" style={{ '--pulse-d': `${2.4 + i * 1.5}s` } as CSSProperties}>
+        <span
+          className="absolute -top-[2px] -left-14 h-[5px] w-14 rounded-full"
           style={{
-            x: '-100%',
             background: `linear-gradient(to right, transparent, ${toNext ? CYAN : '#FDE68A'})`,
-            boxShadow: `0 0 12px 2px ${toNext ? CYAN : AMBER}`,
-          }}
-          initial={{ left: '0%', opacity: 0 }}
-          animate={{ left: ['0%', '100%'], opacity: [0, 1, 1, 0] }}
-          transition={{
-            duration: TRAVEL,
-            delay: LOOP_START + i * HOP,
-            repeat: Infinity,
-            repeatDelay: CYCLE - TRAVEL,
-            ease: 'easeInOut',
-            opacity: { duration: TRAVEL, times: [0, 0.15, 0.85, 1], delay: LOOP_START + i * HOP, repeat: Infinity, repeatDelay: CYCLE - TRAVEL },
+            boxShadow: `0 0 12px 2px ${glow}`,
           }}
         />
-      )}
+      </span>
     </span>
   )
 }
 
+/** Cada hito se enciende cuando entra en pantalla (en escritorio, uno tras otro). */
+function Step({ i, color, children }: { i: number; color: string; children: ReactNode }) {
+  const ref = useRef<HTMLLIElement>(null)
+  useEffect(() => (ref.current ? revealOnce(ref.current, { amount: 0.5 }) : undefined), [])
+  return (
+    <li
+      ref={ref}
+      className="relative pl-16 lg:pt-16 lg:pl-0 lg:[--d:var(--step-d)]"
+      style={{ '--c': color, '--step-d': `${0.2 + i * SEG}s`, '--line-d': `${0.2 + i * SEG}s` } as CSSProperties}
+    >
+      {children}
+    </li>
+  )
+}
+
 export function About() {
-  const listRef = useRef<HTMLOListElement>(null)
-  const reduced = !!useReducedMotion()
-  const desktop = useMediaQuery('(min-width: 1024px)')
-  const fine = useMediaQuery('(pointer: fine)')
-  const inView = useInView(listRef, { amount: 0.5 })
-  const loop = desktop && inView && !reduced
+  const fx = useFx()
 
   return (
-    <section id="sobre-mi" aria-labelledby="sobre-mi-title" className="relative isolate scroll-mt-20 overflow-clip">
+    <section id="about" aria-labelledby="about-title" className="relative isolate scroll-mt-20 overflow-clip">
       <div className="border-b border-white/10">
-        <h2 id="sobre-mi-title" className="shell py-7 text-[13px] tracking-[0.24em] text-white/60 uppercase md:text-[17px]">
+        <h2 id="about-title" className="shell py-7 text-[13px] tracking-[0.24em] text-white/60 uppercase md:text-[17px]">
           <Reveal variant="heading">
-            <span className="text-white/85">02</span> / Sobre mí
+            <span className="text-white/85">02</span> / About me
           </Reveal>
         </h2>
       </div>
 
       {/* Escritorio: cuadrícula tenue que se ilumina bajo el cursor (textura sin contenido extra) */}
-      {desktop && (
+      {fx && (
         <div
-          className="pointer-events-none absolute inset-x-0 top-[78px] bottom-0 -z-10 [mask-image:radial-gradient(ellipse_70%_70%_at_55%_60%,#000_30%,transparent_100%)]"
+          className="pointer-events-none absolute inset-x-0 top-[78px] bottom-0 -z-10 hidden [mask-image:radial-gradient(ellipse_70%_70%_at_55%_60%,#000_30%,transparent_100%)] lg:block"
           aria-hidden="true"
         >
-          <CursorGrid
+          <fx.CursorGrid
             cellSize={54}
             color={CYAN}
             gridColor="#FFFFFF"
@@ -141,141 +118,103 @@ export function About() {
       <div className="shell py-10 md:py-24 lg:pl-[52px]">
         <Reveal variant="heading">
           <p className="text-[clamp(1.3rem,3vw,2.5rem)] leading-[1.25] tracking-[-0.02em] text-white lg:max-w-[1100px]">
-            Estudiante de <span className="font-serif text-[1.1em] tracking-[-0.01em]">Análisis y Desarrollo de Software</span>{' '}
-            en el SENA, en Cali. <span className="text-white/50">Aprendo resolviendo problemas reales.</span>
+            <span className="font-serif text-[1.1em] tracking-[-0.01em]">Software Analysis and Development</span> student at SENA,
+            in Cali, Colombia. <span className="text-white/60">I learn by solving real problems.</span>
           </p>
         </Reveal>
 
-        <ol ref={listRef} aria-label="Trayectoria" className="relative mt-8 grid gap-7 md:mt-16 lg:grid-cols-4 lg:gap-10">
+        <ol aria-label="My path" className="relative mt-8 grid gap-7 md:mt-16 lg:grid-cols-4 lg:gap-10">
           {milestones.map((m, i) => {
             const last = i === milestones.length - 1
             const color = last ? CYAN : AMBER
-            const delay = desktop ? 0.2 + i * SEG : 0
             const Icon = m.icon
-            const target = m.project ? (desktop ? `proyecto-${m.project}` : 'proyectos') : 'contacto'
 
             const content = (
-              <>
-                <motion.p
-                  variants={textVariants}
-                  custom={{ delay }}
-                  className="text-[12px] font-medium tracking-[0.2em] uppercase md:text-[13px]"
-                  style={{ color }}
-                >
+              <div className="step-text">
+                <p className="text-[12px] font-medium tracking-[0.2em] uppercase md:text-[13px]" style={{ color }}>
                   {m.when}
-                </motion.p>
-                <motion.div variants={textVariants} custom={{ delay: delay + 0.05 }}>
-                  <h3 className="mt-1 text-[18px] font-semibold tracking-[-0.01em] text-white md:text-[21px]">{m.title}</h3>
-                  <p className="mt-1 max-w-[34ch] text-[15px] leading-[1.5] text-white/65 md:text-[16px]">{m.body}</p>
-                </motion.div>
+                </p>
+                <h3 className="mt-1 text-[18px] font-semibold tracking-[-0.01em] text-white md:text-[21px]">{m.title}</h3>
+                <p className="mt-1 max-w-[34ch] text-[15px] leading-[1.5] text-white/70 md:text-[16px]">{m.body}</p>
+              </div>
+            )
+            const cardClass = '!rounded-2xl !p-4'
+            const inner = (
+              <>
+                {content}
+                <span className="mt-3 hidden items-center gap-1.5 text-[13px] text-white/70 opacity-0 transition-all duration-300 group-hover:text-amber-glow group-hover:opacity-100 group-focus-visible:opacity-100 fine:inline-flex">
+                  View project
+                  <ArrowDown className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+                </span>
+                <ArrowDown className="absolute top-4 right-4 size-4 text-white/45 fine:hidden" aria-hidden="true" />
               </>
             )
 
             return (
-              <motion.li
-                key={m.title}
-                initial={reduced ? 'on' : 'off'}
-                whileInView="on"
-                viewport={{ once: true, amount: desktop ? 0.5 : 1, margin: desktop ? '0px' : '0px 0px -12% 0px' }}
-                className="relative pl-16 lg:pt-16 lg:pl-0"
-              >
-                {!last && <Segment i={i} desktop={desktop} loop={loop} reduced={reduced} />}
+              <Step key={m.title} i={i} color={color}>
+                {!last && <Segment i={i} />}
 
                 {/* Nodo de vidrio con ícono */}
-                <motion.span
-                  variants={nodeVariants}
-                  custom={{ delay, color }}
-                  className="absolute top-0 left-0 grid size-11 place-items-center rounded-full border bg-[#0b0f13]/85 backdrop-blur-sm"
-                  aria-hidden="true"
-                >
-                  {last && !reduced && (
-                    <span className="absolute inset-0 animate-ping rounded-full border border-cyan-glow/60 [animation-duration:2.4s]" />
+                <span className="step-node absolute top-0 left-0 grid size-11 place-items-center rounded-full border bg-[#0b0f13]" aria-hidden="true">
+                  {last && (
+                    <span className="absolute inset-0 animate-ping rounded-full border border-cyan-glow/60 [animation-duration:2.4s] motion-reduce:hidden" />
                   )}
                   <Icon className="size-5" strokeWidth={1.75} />
-                </motion.span>
+                </span>
 
                 {last ? (
                   <div>
                     {content}
-                    <motion.div variants={textVariants} custom={{ delay: delay + 0.15 }} className="mt-4">
-                      <StarBorder
-                        as="a"
-                        href="#contacto"
-                        onClick={(e: React.MouseEvent) => {
-                          e.preventDefault()
-                          goTo(target)
-                        }}
-                        color={CYAN}
-                        trailColor={AMBER}
-                        stars={1}
-                        duration={4.5}
-                        thickness={1}
-                        glow={0.7}
-                        radius={22}
-                        hover="lap"
-                        backgroundColor="rgba(8,145,178,0.14)"
-                        textColor="#FFFFFF"
-                        borderColor="rgba(255,255,255,0.16)"
-                        className="h-11 px-5 text-[15px]"
-                      >
-                        Hablemos <ArrowUpRight className="ml-1.5 size-4" aria-hidden="true" />
-                      </StarBorder>
-                    </motion.div>
+                    <GlowPill href="#contact" tint="cyan" stars={1} onClick={(e) => goTo(e, 'contact')} className="mt-4 h-11 px-5 text-[15px]">
+                      Let's talk <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </GlowPill>
                   </div>
                 ) : (
                   <a
-                    href={`#${target}`}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      goTo(target)
-                    }}
-                    className="group -m-4 block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow/60"
-                    aria-label={`${m.title}: ${m.body} Ver proyecto`}
+                    href="#projects"
+                    onClick={(e) => goTo(e, m.project!)}
+                    className="group relative -m-4 block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow/60"
                   >
-                    <SpotlightCard
-                      theme="dark"
-                      spotlightColor="rgba(245,158,11,0.16)"
-                      spotlightSize={260}
-                      borderGlow={0.5}
-                      className="!rounded-2xl !p-4"
-                      style={
-                        {
-                          '--spotlight-card-surface': 'transparent',
-                          '--spotlight-card-shadow': 'none',
-                          '--spotlight-card-border': 'transparent',
-                        } as CSSProperties
-                      }
-                    >
-                      {content}
-                      {fine ? (
-                        <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-white/70 opacity-0 transition-all duration-300 group-hover:text-amber-glow group-hover:opacity-100 group-focus-visible:opacity-100">
-                          Ver proyecto
-                          <ArrowDown className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
-                        </span>
-                      ) : (
-                        <ArrowDown className="absolute top-4 right-4 size-4 text-white/45" aria-hidden="true" />
-                      )}
-                    </SpotlightCard>
+                    {fx ? (
+                      <fx.SpotlightCard
+                        theme="dark"
+                        spotlightColor="rgba(245,158,11,0.16)"
+                        spotlightSize={260}
+                        borderGlow={0.5}
+                        className={cardClass}
+                        style={
+                          {
+                            '--spotlight-card-surface': 'transparent',
+                            '--spotlight-card-shadow': 'none',
+                            '--spotlight-card-border': 'transparent',
+                          } as CSSProperties
+                        }
+                      >
+                        {inner}
+                      </fx.SpotlightCard>
+                    ) : (
+                      <div className={cardClass}>{inner}</div>
+                    )}
                   </a>
                 )}
-              </motion.li>
+              </Step>
             )
           })}
         </ol>
 
         <Reveal variant="heading">
-          <ul aria-label="Cómo trabajo" className="mt-10 flex flex-wrap gap-2 md:mt-16 md:gap-2.5">
+          <ul aria-label="How I work" className="mt-10 flex flex-wrap gap-2 md:mt-16 md:gap-2.5">
             {workStyle.map((w) => (
               <li
                 key={w}
                 className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[13px] text-white/75 md:px-4 md:py-2 md:text-[14px]"
               >
-                {w === 'Inglés C1' ? (
+                {w === ENGLISH ? (
                   <a
                     href={site.englishCert}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label="Inglés C1: ver certificado EF SET"
+                    aria-label="English C1: view EF SET certificate"
                     className="inline-flex items-center gap-1 transition-colors hover:text-white"
                   >
                     {w} <ArrowUpRight className="size-3.5" strokeWidth={1.75} />

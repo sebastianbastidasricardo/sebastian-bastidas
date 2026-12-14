@@ -3,7 +3,7 @@
 import sharp from 'sharp'
 
 const src = 'public/images/sebastian-hero.png'
-const sizes = [640, 1024]
+const sizes = [640, 800, 1024]
 
 for (const w of sizes) {
   const base = `public/images/sebastian-hero-${w}`

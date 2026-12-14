@@ -46,24 +46,24 @@ export function Navbar() {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-40 transition-[background-color,backdrop-filter] duration-500',
-        scrolled ? 'bg-ink/90 backdrop-blur-xl' : 'bg-transparent',
+        scrolled ? 'bg-ink/95 fine:bg-ink/90 fine:backdrop-blur-xl' : 'bg-transparent',
       )}
     >
       <nav
-        aria-label="Principal"
+        aria-label="Main"
         className={cn(
-          'shell grid h-[74px] grid-cols-[1fr_auto] items-center border-b transition-colors duration-500 md:grid-cols-3',
+          'shell grid h-[74px] grid-cols-[1fr_auto] items-center border-b transition-colors duration-500 lg:grid-cols-3',
           // En móvil la línea aparece al bajar (arriba competía con la del título); en escritorio siempre, como la referencia
           scrolled ? 'border-white/10' : 'border-transparent lg:border-white/10',
         )}
       >
-        <a href="#inicio" aria-label={`${site.fullName} — ir al inicio`} className="grid w-fit items-center text-white">
+        <a href="#home" aria-label={`${site.fullName} — back to top`} className="grid w-fit items-center text-white">
           {/* Monograma arriba del todo */}
           <span
             aria-hidden="true"
             className={cn(
-              'grid size-9 place-items-center rounded-full border border-white/20 bg-white/[0.04] text-[12px] font-semibold tracking-[0.04em] transition-[opacity,transform,filter] duration-500 [grid-area:1/1]',
-              showName ? 'pointer-events-none scale-90 opacity-0 blur-[4px]' : 'opacity-100',
+              'grid size-9 place-items-center rounded-full border border-white/20 bg-white/[0.04] text-[12px] font-semibold tracking-[0.04em] transition-[opacity,transform] duration-500 [grid-area:1/1]',
+              showName ? 'pointer-events-none scale-90 opacity-0' : 'opacity-100',
             )}
           >
             SB
@@ -72,8 +72,8 @@ export function Navbar() {
           <span
             aria-hidden="true"
             className={cn(
-              'text-[14px] font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-[opacity,transform,filter] duration-500 [grid-area:1/1]',
-              showName ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-1.5 opacity-0 blur-[4px]',
+              'text-[14px] font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-[opacity,transform] duration-500 [grid-area:1/1]',
+              showName ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-1.5 opacity-0',
             )}
           >
             {site.name}
@@ -82,7 +82,7 @@ export function Navbar() {
 
         <p className="hidden items-center justify-center gap-2.5 text-[15px] text-white/60 lg:flex">
           <AvailabilityDot />
-          Disponible <span className="text-white/40">•</span> {site.availability}
+          Available <span className="text-white/40">•</span> {site.availability}
         </p>
 
         <div className="flex items-center justify-end gap-5 md:gap-8">

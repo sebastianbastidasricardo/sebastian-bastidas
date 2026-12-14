@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 const label = 'text-[12px] uppercase tracking-[0.2em] text-amber-glow'
 
 /** Detalle del proyecto: ventana centrada en escritorio y panel inferior en móvil. */
-export function ProjectDialog({
+export default function ProjectDialog({
   project: p,
   open,
   onOpenChange,
@@ -27,7 +27,7 @@ export function ProjectDialog({
         )}
       >
         <DialogClose
-          aria-label="Cerrar"
+          aria-label="Close"
           className="sticky top-4 z-10 float-right mt-4 mr-4 -mb-14 grid size-10 place-items-center rounded-full border border-white/15 bg-[#070a0d]/80 text-white/80 backdrop-blur transition-colors hover:text-white"
         >
           <X className="size-5" strokeWidth={1.75} />
@@ -45,7 +45,7 @@ export function ProjectDialog({
             {p.image.caption && (
               <figcaption className="px-6 pt-3 text-[13px] text-white/45 lg:px-0">{p.image.caption}</figcaption>
             )}
-            <ul aria-label="Tecnologías" className="flex flex-wrap gap-2 px-6 pt-5 lg:px-0">
+            <ul aria-label="Technologies" className="flex flex-wrap gap-2 px-6 pt-5 lg:px-0">
               {p.tech.map((t) => (
                 <li key={t} className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[13px] text-white/75">
                   {t}
@@ -57,10 +57,10 @@ export function ProjectDialog({
           <div className="p-6 pb-8 lg:p-8">
             <DialogTitle className="pr-12 text-[28px] font-bold leading-tight tracking-[-0.025em]">{p.title}</DialogTitle>
 
-            <h4 className={cn(label, 'mt-6')}>Problema</h4>
+            <h4 className={cn(label, 'mt-6')}>Problem</h4>
             <DialogDescription className="mt-2 text-[16px] leading-relaxed text-white/75">{p.problem}</DialogDescription>
 
-            <h4 className={cn(label, 'mt-5')}>Qué hice</h4>
+            <h4 className={cn(label, 'mt-5')}>What I did</h4>
             <ul className="mt-2 grid gap-1.5 text-[16px] leading-relaxed text-white/75">
               {p.work.map((w) => (
                 <li key={w} className="relative pl-4 before:absolute before:top-[0.72em] before:left-0 before:size-1 before:rounded-full before:bg-cyan-glow">
@@ -69,7 +69,7 @@ export function ProjectDialog({
               ))}
             </ul>
 
-            <h4 className={cn(label, 'mt-5')}>Resultado</h4>
+            <h4 className={cn(label, 'mt-5')}>Result</h4>
             <p className="mt-2 text-[16px] leading-relaxed text-white">{p.result}</p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
