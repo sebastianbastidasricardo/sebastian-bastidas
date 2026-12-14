@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, type CSSProperties } from 'react'
-import { ArrowUpRight, Hammer, Sprout, UsersRound, Wifi, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, BotMessageSquare, Sprout, UsersRound, Wifi, type LucideIcon } from 'lucide-react'
 
 import { FloatingCard } from '@/components/cards/FloatingCard'
 import { SectionTitle } from '@/components/layout/SectionTitle'
@@ -9,7 +9,7 @@ import { projects, type Project } from '@/data/site'
 const icons: Record<Project['id'], LucideIcon> = {
   sata: Sprout,
   juventudes: UsersRound,
-  forja: Hammer,
+  forja: BotMessageSquare,
 }
 
 const ProjectDialog = lazy(() => import('@/components/sections/ProjectDialog'))
