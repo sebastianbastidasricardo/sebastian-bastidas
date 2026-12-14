@@ -6,9 +6,6 @@ import { Reveal } from '@/components/motion/Reveal'
 import { credentials, type Credential } from '@/data/site'
 import { cn } from '@/lib/utils'
 
-/** Logos verticales: en la cinta del celular se reducen más para igualar el peso visual. */
-const tallMark = new Set(['javeriana', 'unesco', 'sena', 'helsinki'])
-
 export function Credentials() {
   const [openId, setOpenId] = useState<string | null>(null)
   const closeTimer = useRef<number | undefined>(undefined)
@@ -46,7 +43,7 @@ export function Credentials() {
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1} aria-label="Institutions behind my credentials" className="flex shrink-0 items-center gap-14 pr-14">
                 {credentials.map((c) => (
-                  <li key={c.id} style={{ zoom: tallMark.has(c.id) ? 0.62 : 0.85 }} className="flex items-center text-white/85">
+                  <li key={c.id} className="flex items-center opacity-90">
                     {c.verifyUrl ? (
                       <a href={c.verifyUrl} target="_blank" rel="noreferrer" tabIndex={copy === 1 ? -1 : undefined} aria-label={`${c.institution}: ${c.title}`}>
                         <InstitutionMark id={c.id} />
@@ -150,7 +147,7 @@ function CredentialCell({
           onMouseLeave={onHide}
           onFocus={onShow}
           onBlur={onHide}
-          className="animate-in fade-in slide-in-from-top-1 absolute top-[calc(100%-70px)] left-4 z-20 w-[min(340px,calc(100%+40px))] duration-200 rounded-xl border border-amber-glow/40 bg-[#1b1e22]/80 p-4 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] ring-0 backdrop-blur-xl"
+          className="animate-in fade-in slide-in-from-top-1 absolute top-[calc(100%-28px)] left-4 z-20 w-[min(340px,calc(100%+40px))] duration-200 rounded-xl border border-amber-glow/40 bg-[#1b1e22]/80 p-4 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] ring-0 backdrop-blur-xl"
         >
           <div className="flex items-start gap-3">
             <p className="flex-1 text-[17px] leading-snug text-white/90">
