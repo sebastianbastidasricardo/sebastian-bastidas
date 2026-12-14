@@ -1,67 +1,36 @@
-import { Reveal } from '@/components/motion/Reveal'
-import { GridBackdrop } from '@/components/backgrounds/GridBackdrop'
 import { ToolIcon } from '@/components/brand/ToolIcon'
-import { FloatingCard } from '@/components/cards/FloatingCard'
-import { stack, type StackGroup } from '@/data/site'
+import { SectionTitle } from '@/components/layout/SectionTitle'
+import { Reveal } from '@/components/motion/Reveal'
+import { stack } from '@/data/site'
 
-const glows = ['cyan', 'both', 'amber'] as const
-
-type Tool = StackGroup['tools'][number]
-
-/** Agrupa los pills en filas; `joinPrev` los pone junto al anterior. */
-function toRows(tools: Tool[]): Tool[][] {
-  const rows: Tool[][] = []
-  for (const t of tools) {
-    if (t.joinPrev && rows.length) rows[rows.length - 1].push(t)
-    else rows.push([t])
-  }
-  return rows
-}
-
+/** Ficha técnica: un renglón por área, sin tarjetas, para no competir con los proyectos. */
 export function Stack() {
   return (
-    <section id="stack" aria-labelledby="stack-title" className="relative isolate overflow-hidden">
-      <div className="border-b border-white/10">
-        <h2
-          id="stack-title"
-          className="shell py-7 text-center text-[13px] uppercase tracking-[0.3em] text-white/60 md:text-[17px]"
-        >
-          <Reveal variant="heading">
-            <span className="text-white/85">05</span> / Tech stack &amp; tools
-          </Reveal>
-        </h2>
-      </div>
+    <section id="stack" aria-labelledby="stack-title" className="relative py-24 md:py-28">
+      <div className="shell">
+        <SectionTitle id="stack-title" index="05">
+          Tech stack
+        </SectionTitle>
 
-      <div className="relative isolate py-24 md:py-32">
-        <GridBackdrop />
-        <ul className="mx-auto grid w-[calc(100%-48px)] max-w-[440px] gap-12 lg:max-w-[1136px] lg:grid-cols-3 lg:gap-16">
-          {stack.map((g, i) => (
-            <li key={g.index}>
-              <Reveal delay={i * 0.12} className="max-lg:[--d:0s]!">
-              <FloatingCard height={472} compactHeight={[384, 400, 430][i]} glow={glows[i]} featured={i === 1} bodyClassName="p-8">
-                <h3 className="min-h-[2.3em] text-[clamp(1.5rem,2.25vw,2.05rem)] font-bold leading-[1.15] tracking-[-0.025em]">
-                  <span className="text-zinc-500">{g.index} /</span> {g.title}
-                </h3>
-                <ul className="mt-6 flex flex-wrap gap-2.5 lg:flex-col lg:items-start">
-                  {toRows(g.tools).map((row) => (
-                    <li key={row[0].label} className="contents lg:flex lg:flex-wrap lg:gap-2">
-                      {row.map((t) => (
-                        <span
-                          key={t.label}
-                          className="inline-flex h-10 items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-3 text-[15px] whitespace-nowrap sm:px-3.5 sm:text-[16px] text-zinc-800 shadow-[0_1px_0_rgba(9,9,11,0.04)]"
-                        >
-                          <ToolIcon icon={t.icon} className="size-[18px]" />
-                          {t.label}
-                        </span>
-                      ))}
-                    </li>
-                  ))}
-                </ul>
-              </FloatingCard>
+        <dl className="mt-9 border-b border-white/12 md:mt-14">
+          {stack.map((g) => (
+            <div key={g.title} className="border-t border-white/12">
+              <Reveal className="grid gap-6 py-8 md:py-11 lg:grid-cols-[5fr_7fr] lg:gap-5">
+                <dt className="text-[25px] leading-[1.15] font-medium tracking-[-0.025em] text-white md:text-[30px]">{g.title}</dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-x-7 gap-y-4 md:gap-x-9 md:gap-y-5">
+                    {g.tools.map((t) => (
+                      <li key={t.label} className="inline-flex items-center gap-2.5 text-[16px] whitespace-nowrap text-white/80 md:text-[18px]">
+                        <ToolIcon icon={t.icon} mono className="size-[18px] text-white/55 md:size-5" />
+                        {t.label}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </Reveal>
-            </li>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
     </section>
   )

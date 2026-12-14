@@ -70,9 +70,9 @@ export function ToolIcon({
 
   switch (icon) {
     case 'toolcalling':
-      return <Wrench className={`${className} text-zinc-500`} strokeWidth={2} aria-hidden="true" />
+      return <Wrench className={className} strokeWidth={2} aria-hidden="true" />
     case 'rest':
-      return <Braces className={`${className} text-zinc-500`} strokeWidth={2} aria-hidden="true" />
+      return <Braces className={className} strokeWidth={2} aria-hidden="true" />
     case 'azure':
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">

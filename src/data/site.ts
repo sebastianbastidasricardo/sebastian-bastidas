@@ -40,12 +40,12 @@ export interface Credential {
 }
 
 export const credentials: Credential[] = [
-  { id: 'microsoft', institution: 'Microsoft', title: 'Microsoft Applied Skills: Develop an agent with integrated tools', year: 2026, verifyUrl: 'https://learn.microsoft.com/en-us/users/sebastianbastidas-2708/credentials/69504225370c0f70' },
+  { id: 'microsoft', institution: 'Microsoft Applied Skills', title: 'Develop an agent with integrated tools', year: 2026, verifyUrl: 'https://learn.microsoft.com/en-us/users/sebastianbastidas-2708/credentials/69504225370c0f70' },
   { id: 'javeriana', institution: 'Pontificia Universidad Javeriana', title: 'Agile Project Management', year: 2026, verifyUrl: 'https://courses.edx.org/certificates/f3609c9b900245aeaf346db04e8bfd19' },
   { id: 'unesco', institution: 'UNESCO', title: 'Artificial Intelligence and the Rule of Law', year: 2026, verifyUrl: 'https://drive.google.com/file/d/1IY7bQ4pH0-sg8tu0PNpAOwsKlEXwuZgb/view' },
+  { id: 'sena', institution: 'SENA', title: 'Technologist in Software Analysis and Development', year: 2026, verifyUrl: '', inProgress: true },
   { id: 'worldquant', institution: 'WorldQuant University', title: 'Deep Learning Lab / Applied Data Science', year: 2026, verifyUrl: '', inProgress: true },
   { id: 'helsinki', institution: 'University of Helsinki', title: 'Full Stack Open', year: 2026, verifyUrl: '', inProgress: true },
-  { id: 'sena', institution: 'SENA', title: 'Technologist in Software Analysis and Development', year: 2026, verifyUrl: '', inProgress: true },
 ]
 
 export interface Project {
@@ -149,29 +149,25 @@ export type ToolIcon =
   | 'git'
 
 export interface StackGroup {
-  index: string
   title: string
-  /** `joinPrev`: comparte fila con el pill anterior. */
-  tools: { label: string; icon: ToolIcon; joinPrev?: boolean }[]
+  tools: { label: string; icon: ToolIcon }[]
 }
 
 export const stack: StackGroup[] = [
   {
-    index: '01',
     title: 'Frontend & UI',
     tools: [
       { label: 'HTML5', icon: 'html5' },
-      { label: 'CSS3', icon: 'css3', joinPrev: true },
+      { label: 'CSS3', icon: 'css3' },
       { label: 'JavaScript', icon: 'javascript' },
       { label: 'TypeScript', icon: 'typescript' },
       { label: 'React', icon: 'react' },
       { label: 'Tailwind CSS', icon: 'tailwind' },
-      { label: 'SASS', icon: 'sass', joinPrev: true },
+      { label: 'SASS', icon: 'sass' },
       { label: 'shadcn/ui', icon: 'shadcn' },
     ],
   },
   {
-    index: '02',
     title: 'AI Agents & Omnichannel',
     tools: [
       { label: 'Microsoft Foundry (Azure)', icon: 'azure' },
@@ -182,15 +178,14 @@ export const stack: StackGroup[] = [
     ],
   },
   {
-    index: '03',
     title: 'Backend, Cloud & Agile',
     tools: [
       { label: 'Node.js', icon: 'node' },
-      { label: 'Express', icon: 'express', joinPrev: true },
+      { label: 'Express', icon: 'express' },
       { label: 'REST APIs', icon: 'rest' },
       { label: 'PostgreSQL', icon: 'postgresql' },
       { label: 'Supabase', icon: 'supabase' },
-      { label: 'Vercel', icon: 'vercel', joinPrev: true },
+      { label: 'Vercel', icon: 'vercel' },
       { label: 'Cloudflare Workers', icon: 'cloudflare' },
       { label: 'Git & Scrum', icon: 'git' },
     ],

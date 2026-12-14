@@ -1,182 +1,102 @@
-import { ArrowUpRight, BadgeCheck } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { ArrowUpRight, Check } from 'lucide-react'
 
 import { InstitutionMark } from '@/components/brand/InstitutionMark'
+import { SectionTitle } from '@/components/layout/SectionTitle'
 import { Reveal } from '@/components/motion/Reveal'
-import { credentials, type Credential } from '@/data/site'
-import { cn } from '@/lib/utils'
+import { credentials } from '@/data/site'
 
+const earned = credentials.filter((c) => !c.inProgress)
+const inProgress = credentials.filter((c) => c.inProgress)
+
+const count = (n: number) => ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][n] ?? String(n)
+
+/** Cada diploma lleva su propia roseta (scripts/guilloche.mjs). */
+const petals = [9, 12, 15]
+
+/** Vitrina: las credenciales obtenidas se ven y se verifican de un vistazo; las que están en curso van debajo. */
 export function Credentials() {
-  const [openId, setOpenId] = useState<string | null>(null)
-  const closeTimer = useRef<number | undefined>(undefined)
-
-  const show = (id: string) => {
-    window.clearTimeout(closeTimer.current)
-    setOpenId(id)
-  }
-  const hide = () => {
-    window.clearTimeout(closeTimer.current)
-    closeTimer.current = window.setTimeout(() => setOpenId(null), 140)
-  }
-
   return (
-    <section id="credentials" aria-labelledby="credentials-title" className="relative isolate overflow-hidden py-24 md:py-32">
-      {/* resplandor ámbar inferior, como en la referencia */}
-      <div
-        className="pointer-events-none absolute bottom-[-20%] left-[30%] -z-10 h-[95%] w-[40%] rotate-[28deg] bg-[radial-gradient(closest-side,rgba(245,158,11,0.22),rgba(245,158,11,0.08)_55%,transparent)]"
-        aria-hidden="true"
-      />
-
+    <section id="credentials" aria-labelledby="credentials-title" className="relative py-24 md:py-28 fine:scroll-mt-12">
       <div className="shell">
-        <h2
-          id="credentials-title"
-          className="mb-8 pl-0 text-[13px] uppercase tracking-[0.34em] text-white/60 md:pl-[52px] md:text-[15px]"
-        >
-          <Reveal variant="heading">
-            <span className="text-white/85">03</span> / Professional credentials &amp; academic background
-          </Reveal>
-        </h2>
+        <SectionTitle id="credentials-title" index="03">
+          Credentials
+        </SectionTitle>
 
-        {/* Celular: los logos pasan solos. La segunda copia cierra el bucle y no se lee en voz alta. */}
-        <div className="-mx-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)] motion-reduce:overflow-x-auto md:hidden">
-          <div className="marquee flex w-max">
-            {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1} aria-label="Institutions behind my credentials" className="flex shrink-0 items-center gap-14 pr-14">
-                {credentials.map((c) => (
-                  <li key={c.id} className="flex items-center opacity-90">
-                    {c.verifyUrl ? (
-                      <a href={c.verifyUrl} target="_blank" rel="noreferrer" tabIndex={copy === 1 ? -1 : undefined} aria-label={`${c.institution}: ${c.title}`}>
-                        <InstitutionMark id={c.id} />
-                      </a>
-                    ) : (
-                      <span role="img" aria-label={`${c.institution}: ${c.title} (in progress)`}>
-                        <InstitutionMark id={c.id} />
+        <Reveal variant="heading">
+          <p className="mt-6 text-[clamp(2.3rem,4.4vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-white md:mt-8">
+            {count(earned.length)} earned.{' '}
+            <span className="font-serif text-[1.1em] font-normal tracking-[-0.01em] text-white/55 max-sm:block">
+              {count(inProgress.length)} in progress.
+            </span>
+          </p>
+        </Reveal>
+
+        <ul aria-label="Earned" className="mt-9 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-5">
+          {earned.map((c, i) => (
+            <li key={c.id}>
+              <Reveal delay={i * 0.1} className="h-full max-md:[--d:0s]!">
+                <article className="diploma group relative isolate flex h-full min-h-[330px] flex-col overflow-hidden rounded-[20px] md:min-h-[420px] lg:min-h-[452px]">
+                  <img
+                    src={`/images/fx/guilloche-${petals[i % petals.length]}.svg`}
+                    alt=""
+                    width={400}
+                    height={400}
+                    loading="lazy"
+                    className="absolute -top-[105px] left-1/2 -z-10 size-[430px] max-w-none -translate-x-1/2 transition-transform duration-[1400ms] ease-out md:-top-[74px] fine:group-hover:rotate-[14deg]"
+                  />
+                  <div className="grid min-h-[172px] flex-1 place-items-center">
+                    <InstitutionMark id={c.id} />
+                  </div>
+                  <div className="px-6 pb-5 lg:px-7 lg:pb-6">
+                    <p className="text-[13px] text-white/60 md:text-[14px]">{c.institution}</p>
+                    <h3 className="mt-2 text-[21px] leading-[1.25] font-medium tracking-[-0.02em] text-balance text-white md:min-h-[2.5em] lg:text-[23px]">
+                      {c.title}
+                    </h3>
+                    <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-[14px] text-white/70">
+                      <span className="inline-flex items-center gap-2">
+                        <Check className="size-4 text-cyan-300" strokeWidth={2} aria-hidden="true" />
+                        Earned {c.year}
                       </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-
-        <Reveal className="hidden md:block">
-        <ul className="grid grid-cols-2 md:ml-[52px] lg:grid-cols-3">
-          {credentials.map((c, i) => (
-            <CredentialCell
-              key={c.id}
-              credential={c}
-              index={i}
-              open={openId === c.id}
-              onShow={() => show(c.id)}
-              onHide={hide}
-              onToggle={() => setOpenId((cur) => (cur === c.id ? null : c.id))}
-            />
+                      {/* El enlace cubre toda la tarjeta: en celular se puede tocar en cualquier parte */}
+                      <a
+                        href={c.verifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Verify ${c.title}, ${c.institution}`}
+                        className="inline-flex items-center gap-1.5 text-white outline-none after:absolute after:inset-0 after:rounded-[20px] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-white/60"
+                      >
+                        Verify
+                        <ArrowUpRight
+                          className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            </li>
           ))}
         </ul>
+
+        <Reveal variant="heading" className="mt-7 md:mt-11">
+          <ul aria-label="In progress" className="grid max-lg:divide-y max-lg:divide-white/10 lg:grid-cols-3 lg:gap-5">
+            {inProgress.map((c) => (
+              <li key={c.id} className="flex items-center gap-6 py-5 lg:px-7 lg:py-0">
+                <span className="grid w-[108px] shrink-0 place-items-center opacity-80">
+                  <InstitutionMark id={c.id} />
+                </span>
+                <p className="text-[16px] leading-[1.4] text-white/80">
+                  <span className="mb-1 block text-[13px] text-amber-400">In progress</span>
+                  <span className="sr-only">{c.institution}: </span>
+                  {c.title}
+                </p>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>
-  )
-}
-
-function CredentialCell({
-  credential: c,
-  index,
-  open,
-  onShow,
-  onHide,
-  onToggle,
-}: {
-  credential: Credential
-  index: number
-  open: boolean
-  onShow: () => void
-  onHide: () => void
-  onToggle: () => void
-}) {
-  const col = index % 3
-  const row = Math.floor(index / 3)
-
-  return (
-    <li
-      className={cn(
-        'relative border-white/10',
-        open && 'z-20',
-        // líneas finas: verticales entre columnas, horizontal entre filas y en el borde superior
-        col < 2 && 'lg:border-r',
-        row === 0 && 'lg:border-b lg:border-t',
-        index % 2 === 0 && 'max-lg:border-r',
-        index < 4 && 'max-lg:border-b',
-        index === 0 && 'lg:border-t-transparent',
-      )}
-    >
-          <button
-            type="button"
-            onMouseEnter={onShow}
-            onMouseLeave={onHide}
-            onFocus={onShow}
-            onBlur={onHide}
-            onClick={onToggle}
-            onKeyDown={(e) => e.key === 'Escape' && onHide()}
-            aria-expanded={open}
-            aria-label={`${c.institution}: view credential`}
-            className="group relative grid h-[180px] w-full place-items-center px-6 text-white outline-none sm:h-[214px]"
-          >
-            {/* tarjeta glass que aparece en hover */}
-            <span
-              className={cn(
-                'glow-border absolute inset-1 rounded-2xl bg-white/[0.06] opacity-0 shadow-[-10px_-6px_40px_-14px_rgba(8,145,178,0.7),10px_10px_40px_-14px_rgba(245,158,11,0.6)] backdrop-blur-sm transition-opacity duration-300',
-                open && 'opacity-100',
-              )}
-              aria-hidden="true"
-            />
-            <span
-              className={cn(
-                'relative origin-center scale-[0.72] opacity-70 transition-[opacity,transform] duration-300 sm:scale-90 lg:scale-100',
-                open && 'opacity-100',
-              )}
-            >
-              <InstitutionMark id={c.id} />
-            </span>
-          </button>
-
-        {open && (
-        <div
-          onMouseEnter={onShow}
-          onMouseLeave={onHide}
-          onFocus={onShow}
-          onBlur={onHide}
-          className="animate-in fade-in slide-in-from-top-1 absolute top-[calc(100%-28px)] left-4 z-20 w-[min(340px,calc(100%+40px))] duration-200 rounded-xl border border-amber-glow/40 bg-[#1b1e22]/80 p-4 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] ring-0 backdrop-blur-xl"
-        >
-          <div className="flex items-start gap-3">
-            <p className="flex-1 text-[17px] leading-snug text-white/90">
-              {c.title} <span className="text-white/50">•</span> {c.year}
-            </p>
-            {!c.inProgress && (
-              <BadgeCheck className="size-6 shrink-0 fill-cyan-glow text-ink" strokeWidth={2} aria-label="Credential earned" />
-            )}
-          </div>
-          {c.inProgress ? (
-            <span className="mt-4 inline-flex items-center gap-2 text-[15px] text-amber-glow">
-              <span className="size-1.5 rounded-full bg-amber-glow" aria-hidden="true" /> In progress
-            </span>
-          ) : c.verifyUrl ? (
-            <a
-              href={c.verifyUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-[15px] text-white/70 transition-colors hover:text-white"
-            >
-              Verify credential <ArrowUpRight className="size-4" strokeWidth={1.75} />
-            </a>
-          ) : (
-            <span className="mt-4 inline-flex items-center gap-1.5 text-[15px] text-white/40">
-              Verify credential <ArrowUpRight className="size-4" strokeWidth={1.75} />
-            </span>
-          )}
-        </div>
-        )}
-    </li>
   )
 }

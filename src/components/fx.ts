@@ -1,6 +1,4 @@
 // Efectos que solo existen en escritorio con mouse. Viajan en un archivo aparte: el celular nunca lo descarga.
-export { default as ClickSpark } from '@/components/reactbits/ClickSpark'
-export { default as CursorGrid } from '@/components/reactbits/CursorGrid'
 export { default as Magnet } from '@/components/reactbits/Magnet'
 export { default as Noise } from '@/components/reactbits/Noise'
 export { default as SideRays } from '@/components/reactbits/SideRays'

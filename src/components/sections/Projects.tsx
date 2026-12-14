@@ -1,8 +1,8 @@
 import { lazy, Suspense, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, Hammer, Sprout, UsersRound, Wifi, type LucideIcon } from 'lucide-react'
 
-import { GridBackdrop } from '@/components/backgrounds/GridBackdrop'
 import { FloatingCard } from '@/components/cards/FloatingCard'
+import { SectionTitle } from '@/components/layout/SectionTitle'
 import { Reveal } from '@/components/motion/Reveal'
 import { projects, type Project } from '@/data/site'
 
@@ -12,18 +12,16 @@ const icons: Record<Project['id'], LucideIcon> = {
   forja: Hammer,
 }
 
-const glows = ['cyan', 'both', 'amber'] as const
-
 const ProjectDialog = lazy(() => import('@/components/sections/ProjectDialog'))
 
-function ProjectCard({ p, i }: { p: Project; i: number }) {
+function ProjectCard({ p }: { p: Project }) {
   const Icon = icons[p.id]
   const [open, setOpen] = useState(false)
   // El detalle se descarga la primera vez que se abre
   const [ready, setReady] = useState(false)
   return (
     <>
-    <FloatingCard height={418} glow={glows[i]} featured={i === 1}>
+    <FloatingCard height={418}>
       <article className="flex h-full flex-col">
         <span className="relative inline-flex w-fit text-zinc-700" aria-hidden="true">
           <Icon className="size-[60px]" strokeWidth={1.3} />
@@ -61,23 +59,15 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
 
 export function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative isolate scroll-mt-20 overflow-clip">
-      <div className="border-b border-white/10">
-        <h2
-          id="projects-title"
-          className="shell py-7 text-[13px] uppercase tracking-[0.24em] text-white/60 md:text-[17px]"
-        >
-          <Reveal variant="heading">
-            <span className="text-white/85">04</span> / Featured projects
-          </Reveal>
-        </h2>
-      </div>
+    <section id="projects" aria-labelledby="projects-title" className="relative overflow-clip py-24 md:py-28 fine:scroll-mt-12">
+      <div className="shell">
+        <SectionTitle id="projects-title" index="04">
+          Featured projects
+        </SectionTitle>
 
-      <div className="relative isolate py-24 md:py-32">
-        <GridBackdrop />
         {/* Celular: las tarjetas se apilan una sobre otra al bajar, con position: sticky (sin JavaScript).
             Los márgenes hacen que las tres se suelten al mismo tiempo al final. */}
-        <ul className="shell max-md:pb-10 md:grid md:grid-cols-3 md:gap-10 lg:gap-14">
+        <ul className="mt-9 max-md:pb-10 md:mt-14 md:grid md:grid-cols-3 md:gap-5">
           {projects.map((p, i) => (
             <li
               key={p.id}
@@ -86,7 +76,7 @@ export function Projects() {
               style={{ '--i': i } as CSSProperties}
             >
               <Reveal delay={i * 0.12} className="max-md:[--d:0s]!">
-                <ProjectCard p={p} i={i} />
+                <ProjectCard p={p} />
               </Reveal>
             </li>
           ))}

@@ -114,7 +114,7 @@ export function Hero() {
   return (
     <section ref={sectionRef} id="home" data-live="" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
       {/* Ámbar arriba y cian abajo, como la luz del retrato (pelo cálido, fondo frío) */}
-      <DiagonalBeams flip mouseInfluence={0.55} />
+      <DiagonalBeams mouseInfluence={0.55} />
 
       {/* Escritorio: la sombra de la esquina inferior derecha sigue hasta el borde de la pantalla
           (tapa el haz cian detrás del hombro, sin corte de tono entre foto y fondo) */}
