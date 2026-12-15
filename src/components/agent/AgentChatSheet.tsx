@@ -1,7 +1,6 @@
 import { BadgeCheck, CalendarClock, FolderGit2, Layers, Sparkles } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
-import CallChip from '@/components/reactbits/CallChip'
 import PromptBar, { type PromptBarCommand, type PromptBarSource } from '@/components/reactbits/PromptBar'
 import ThoughtLine from '@/components/reactbits/ThoughtLine'
 import { Badge } from '@/components/ui/badge'
@@ -14,18 +13,27 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet'
 import { site } from '@/data/site'
+import { connectAgent, type ChatErrorCode } from '@/lib/forjaChat'
 import { cn } from '@/lib/utils'
-
-import { answer, suggestions, type AgentReply } from './agent-brain'
 
 type Message =
   | { id: number; role: 'user'; text: string }
-  | { id: number; role: 'agent'; text: string; trace?: AgentReply & { working: boolean } }
+  /** `thought` existe en las respuestas a una pregunta: muestra "Thinking…" mientras llega. */
+  | { id: number; role: 'agent'; text: string; thought?: { working: boolean } }
+
+type Agent = ReturnType<typeof connectAgent>
 
 const greeting: Message = {
   id: 0,
   role: 'agent',
   text: `Hi, I'm ${site.name}'s AI agent. Ask me about his projects, tech stack or availability for an internship. Type @ to pick a topic or / for a shortcut.`,
+}
+
+const suggestions = ['Who is Sebastian?', 'What are his main projects?', "What's his tech stack?", 'How can I contact him?']
+
+const errorText: Record<ChatErrorCode, string> = {
+  limit: `This chat has reached its message limit. You can write to Sebastian at ${site.email}.`,
+  network: `I couldn't send your message. Please try again, or book an interview at https://cal.com/${site.calLink}`,
 }
 
 const icon = (Icon: typeof Layers) => <Icon className="size-4" strokeWidth={1.75} />
@@ -44,14 +52,63 @@ const commands: PromptBarCommand[] = [
   { key: 'contact', name: '/contact', description: 'Email and interview' },
 ]
 
+const URL_RE = /(https:\/\/[^\s<>"]+)/g
+
+/** Convierte las direcciones https:// del texto en enlaces, sin insertar HTML. */
+function withLinks(text: string): ReactNode[] {
+  return text.split(URL_RE).map((part, i) => {
+    if (i % 2 === 0) return part
+    const url = part.replace(/[.,;:!?)\]]+$/, '')
+    return [
+      <a
+        key={i}
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="break-all underline decoration-white/40 underline-offset-2 transition-colors hover:text-white hover:decoration-cyan-300"
+      >
+        {url}
+      </a>,
+      part.slice(url.length),
+    ]
+  })
+}
+
+/** Pone el texto en la respuesta que está esperando; si no hay ninguna (Sebastian escribe en vivo), agrega un mensaje. */
+function deliver(messages: Message[], text: string, id: number): Message[] {
+  const pending = messages.findLastIndex((m) => m.role === 'agent' && !!m.thought && !m.text)
+  if (pending === -1) return [...messages, { id, role: 'agent', text }]
+  return messages.map((m, i) => (i === pending && m.role === 'agent' ? { ...m, text, thought: { working: false } } : m))
+}
+
 export function AgentChatSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const [messages, setMessages] = useState<Message[]>([greeting])
   const [busy, setBusy] = useState(false)
   const listRef = useRef<HTMLDivElement>(null)
   const nextId = useRef(1)
-  const timer = useRef<number | undefined>(undefined)
+  const agent = useRef<Agent | null>(null)
 
-  useEffect(() => () => window.clearTimeout(timer.current), [])
+  // Conectado solo mientras el chat está abierto: así también llegan los mensajes que Sebastian escribe en vivo.
+  useEffect(() => {
+    if (!open) return
+    const connection = connectAgent({
+      onMessage: (text) => setMessages((m) => deliver(m, text, nextId.current++)),
+      onTyping: (typing) => {
+        setBusy(typing)
+        if (!typing)
+          setMessages((m) =>
+            m.map((msg) => (msg.role === 'agent' && msg.thought?.working ? { ...msg, thought: { working: false } } : msg)),
+          )
+      },
+      onError: (code) => setMessages((m) => deliver(m, errorText[code], nextId.current++)),
+    })
+    agent.current = connection
+    return () => {
+      connection.close()
+      agent.current = null
+      setBusy(false)
+    }
+  }, [open])
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' })
@@ -59,29 +116,15 @@ export function AgentChatSheet({ open, onOpenChange }: { open: boolean; onOpenCh
 
   const send = (text: string) => {
     const question = text.trim()
-    if (!question || busy) return
-    const reply = answer(question)
-    const agentId = nextId.current + 1
+    if (!question || busy || !agent.current) return
+    const userId = nextId.current
     nextId.current += 2
     setMessages((m) => [
       ...m,
-      { id: agentId - 1, role: 'user', text: question },
-      { id: agentId, role: 'agent', text: '', trace: { ...reply, working: true } },
+      { id: userId, role: 'user', text: question },
+      { id: userId + 1, role: 'agent', text: '', thought: { working: true } },
     ])
-    setBusy(true)
-
-    // Las herramientas corren en paralelo: el agente responde cuando termina la más lenta.
-    const duration = Math.max(700, ...reply.tools.map((t) => t.ms)) + 350
-    timer.current = window.setTimeout(() => {
-      setMessages((m) =>
-        m.map((msg) =>
-          msg.id === agentId && msg.role === 'agent' && msg.trace
-            ? { ...msg, text: reply.text, trace: { ...msg.trace, working: false } }
-            : msg,
-        ),
-      )
-      setBusy(false)
-    }, duration)
+    void agent.current.send(question)
   }
 
   return (
@@ -117,52 +160,31 @@ export function AgentChatSheet({ open, onOpenChange }: { open: boolean; onOpenCh
                 </p>
               </div>
             ) : (
-              <div key={m.id} className="flex flex-col items-start gap-2.5">
-                {m.trace && (
-                  <>
+              // Una espera que terminó sin respuesta no deja una línea vacía.
+              (m.text || m.thought?.working) && (
+                <div key={m.id} className="flex flex-col items-start gap-2.5">
+                  {m.thought && (
                     <ThoughtLine
-                      working={m.trace.working}
-                      steps={m.trace.steps}
+                      working={m.thought.working}
                       label="Thinking…"
                       doneLabel="Thought for"
                       fontSize={13}
                       color="rgba(255,255,255,0.6)"
                       glyphColor="#22D3EE"
                     />
-                    {m.trace.tools.length > 0 && (
-                      <div className="flex flex-wrap gap-2">
-                        {m.trace.tools.map((t) => (
-                          <CallChip
-                            key={t.name + t.argument}
-                            icon={t.icon}
-                            name={t.name}
-                            argument={t.argument}
-                            status={m.trace?.working ? 'running' : 'done'}
-                            expectedMs={t.ms}
-                            size={30}
-                            color="rgba(255,255,255,0.85)"
-                            surfaceColor="#11161b"
-                            progressColor="#22D3EE"
-                            progressOpacity={0.16}
-                            doneColor="#22D3EE"
-                            className="text-[12px]"
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </>
-                )}
-                {m.text && (
-                  <p
-                    className={cn(
-                      'max-w-[85%] whitespace-pre-line rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.04] px-4 py-2.5 text-[14px] leading-relaxed text-white/85',
-                      m.trace && 'animate-in fade-in slide-in-from-bottom-1 duration-300',
-                    )}
-                  >
-                    {m.text}
-                  </p>
-                )}
-              </div>
+                  )}
+                  {m.text && (
+                    <p
+                      className={cn(
+                        'max-w-[85%] whitespace-pre-line rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.04] px-4 py-2.5 text-[14px] leading-relaxed text-white/85',
+                        m.id !== greeting.id && 'animate-in fade-in slide-in-from-bottom-1 duration-300',
+                      )}
+                    >
+                      {withLinks(m.text)}
+                    </p>
+                  )}
+                </div>
+              )
             ),
           )}
         </div>

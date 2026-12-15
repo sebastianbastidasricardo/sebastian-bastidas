@@ -13,4 +13,15 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   // La versión que dibuja el HTML al compilar no necesita copiar las imágenes
   build: { copyPublicDir: !isSsrBuild },
+  // Solo en desarrollo: el agente únicamente acepta mensajes del sitio publicado
+  server: {
+    proxy: {
+      '/forja': {
+        target: 'https://forja-starter-e77e12.sebastianbastidasricardo.workers.dev',
+        changeOrigin: true,
+        headers: { origin: 'https://sebastianbastidas.pages.dev' },
+        rewrite: (p) => p.replace(/^\/forja/, ''),
+      },
+    },
+  },
 }))
